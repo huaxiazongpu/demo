@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <rect width="600" height="400" fill="#f6f1e6"/>
+  <rect x="8" y="8" width="584" height="384" fill="#3f5a63" fill-opacity="0.10" stroke="#3f5a63" stroke-width="2"/>
+  <line x1="0" y1="60" x2="600" y2="-100" stroke="#3f5a63" stroke-opacity="0.10"/><line x1="0" y1="120" x2="600" y2="-40" stroke="#3f5a63" stroke-opacity="0.10"/><line x1="0" y1="180" x2="600" y2="20" stroke="#3f5a63" stroke-opacity="0.10"/><line x1="0" y1="240" x2="600" y2="80" stroke="#3f5a63" stroke-opacity="0.10"/><line x1="0" y1="300" x2="600" y2="140" stroke="#3f5a63" stroke-opacity="0.10"/><line x1="0" y1="360" x2="600" y2="200" stroke="#3f5a63" stroke-opacity="0.10"/><line x1="0" y1="420" x2="600" y2="260" stroke="#3f5a63" stroke-opacity="0.10"/><line x1="0" y1="480" x2="600" y2="320" stroke="#3f5a63" stroke-opacity="0.10"/><line x1="0" y1="540" x2="600" y2="380" stroke="#3f5a63" stroke-opacity="0.10"/>
+  <rect x="22" y="22" width="76" height="28" fill="#3f5a63"/>
+  <text x="60" y="42" text-anchor="middle" font-size="14" font-family="sans-serif" fill="#fffdf7">合影</text>
+  <circle cx="568" cy="36" r="14" fill="#3f5a63"/>
+  <text x="568" y="41" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#fffdf7">男</text>
+  <text x="300" y="224" text-anchor="middle" font-size="84" font-family="serif" fill="#3f5a63" fill-opacity="0.88">何承</text>
+  
+  <text x="300" y="366" text-anchor="middle" font-size="15" font-family="sans-serif" fill="#3f5a63">何承业家族合影 · 示意</text>
+  <text x="300" y="386" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#3f5a63" fill-opacity="0.7">模板图 · 黛青</text>
+</svg>

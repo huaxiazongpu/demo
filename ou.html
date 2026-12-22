@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>怀宁何氏族谱·何家渡股 · 欧式谱表（五世一图） · 华夏总谱</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style-old.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-seal">谱</span>
+      <span class="brand-text"><strong>华夏总谱</strong><span>各姓氏宗谱 · 公开检索与浏览</span></span>
+    </a>
+    <nav class="site-nav">
+      <a href="index.html">首页</a>
+      <a href="surname.html">姓氏</a>
+      <a href="genealogy.html">谱库</a>
+      <a class="active" href="tree.html">世系</a>
+      <a href="search.html">检索</a>
+      <a href="about.html">关于</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="crumb"><a href="index.html">首页</a><span class="sep">›</span><a href="surname.html?id=he">何氏</a><span class="sep">›</span><a href="genealogy.html?id=he-2024">怀宁何氏族谱·何家渡股</a><span class="sep">›</span>欧式谱表</div>
+  <div class="demo-note">演示数据：人物姓名、年代与世系关系均为虚构。本页按老谱「五世一图」排法，竖排右起。</div>
+
+  <div class="style-switch" aria-label="世系版式">
+    <a href="tree.html">横排世系树</a>
+    <a href="su.html">苏式垂珠图</a>
+    <a class="on" href="ou.html">欧式谱表</a>
+  </div>
+
+  <div class="page-head">
+    <h1>怀宁何氏族谱·何家渡股 · 欧式谱表</h1>
+    <p>世代分格，一世一格，格内人名竖排自右向左。五世为一图，下一图上格重出第五世，承接第六世。</p>
+  </div>
+
+  <div class="old-toolbar">
+    <label for="graphPage">图次</label>
+    <select id="graphPage">
+      <option value="0">第一图 · 一世至五世</option>
+      <option value="1">第二图 · 五世至六世</option>
+    </select>
+    <span class="old-toolbar-note">父子以线相连 · 名字左侧竖排小字为字、行第、生卒、配氏与出处，可点开人物页</span>
+    <label class="ou-line-toggle"><input type="checkbox" id="lineToggle" checked> 显示父子连线</label>
+  </div>
+
+  <div class="sheet-scroll">
+    <div class="ou-sheet">
+      <div class="ou-frame">
+        <div class="ou-ban" id="ouBan">怀宁何氏族谱　卷三　第一图</div>
+        <div class="ou-graph" id="ouGraph"></div>
+        <div class="ou-foot" id="ouFoot"></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="small muted" style="margin-top:14px">欧式世系表由欧阳修《欧阳氏谱图》定型，后世称横行体；此页仿老谱版框与竖排写法，人物出处仍取自本站录入的卷次页码。</p>
+</main>
+<footer class="site-footer">华夏总谱 · 演示页面 · 所有数据均为虚构，仅用于界面展示</footer>
+
+<script src="data/bundle.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/lineage-lines.js"></script>
+<script>
+(function () {
+  'use strict';
+  var DB = window.DemoDB;
+  var esc = function (s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  };
+  var cn = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+  var genText = function (g) { return cn[g] || g; };
+
+  var flat = [];
+  var parentOf = {};
+  (function walk(list, parent) {
+    list.forEach(function (n) {
+      flat.push(n);
+      if (parent) parentOf[n.id] = parent;
+      if (n.children && n.children.length) walk(n.children, n);
+    });
+  }(DB.lineage(), null));
+
+  var byGen = {};
+  flat.forEach(function (n) { (byGen[n.gen] = byGen[n.gen] || []).push(n); });
+
+  // 按树结构给每个人分配横向槽位：叶子依次排，父取诸子的中间。
+  // 这样父子天然上下对齐，同父的兄弟占连续槽位紧挨着，支系之间拉开距离。
+  var SLOT_W = 96, slot = {}, pos = 0;
+  (function assign(n) {
+    if (!n.children || !n.children.length) {
+      slot[n.id] = pos;
+      pos += 1;
+    } else {
+      n.children.forEach(function (c, i) { if (i > 0) pos += 0.9; assign(c); });
+      slot[n.id] = (slot[n.children[0].id] + slot[n.children[n.children.length - 1].id]) / 2;
+    }
+  }(DB.lineage()[0]));
+  var maxSlot = pos - 1;
+  var sheetW = Math.ceil((maxSlot + 1) * SLOT_W) + 70;
+  var xOf = function (n) { return Math.round((maxSlot - slot[n.id]) * SLOT_W); };
+
+  var pages = [
+    { gens: [1, 2, 3, 4, 5], label: '第一图' },
+    { gens: [5, 6], label: '第二图' }
+  ];
+
+  function personCell(n, isCarry, left) {
+    var src = DB.source('he-2024-' + n.id);
+    var kids = n.children || [];
+    var parts = [];
+    [n.zi, n.rank && n.rank !== '行一' ? n.rank : '', n.years, n.spouse].forEach(function (x) {
+      if (x) parts.push(esc(x));
+    });
+    if (kids.length) {
+      parts.push('子' + kids.map(function (k) {
+        return '<a class="ou-rel" href="person.html?id=' + encodeURIComponent(k.id) + '">' + esc(k.name) + '</a>';
+      }).join('、'));
+    } else if (n.childInfo) {
+      parts.push(esc(n.childInfo));
+    }
+    var cite = src ? '（' + esc(src.vol) + esc(src.page) + '）' : '';
+    return '<div class="ou-person' + (isCarry ? ' carry' : '') + '" data-id="' + esc(n.id) +
+      '" style="left:' + left + 'px">' +
+      '<a class="ou-name" href="person.html?id=' + encodeURIComponent(n.id) + '">' + esc(n.name) + '</a>' +
+      '<span class="ou-note">' + parts.join('　') + cite + (isCarry ? '　承前图第五世' : '') + '</span></div>';
+  }
+
+  function render(idx) {
+    var page = pages[idx] || pages[0];
+    var html = '';
+    var visible = {};
+    page.gens.forEach(function (g, i) {
+      var list = byGen[g] || [];
+      // 第二图首格只重出上图中「有子」的第五世，作承接
+      if (idx === 1 && g === 5) {
+        list = list.filter(function (n) { return n.children && n.children.length; });
+      }
+      list.forEach(function (n) { visible[n.id] = true; });
+      var carry = idx === 1 && i === 0;
+      var cells = list.map(function (n) { return personCell(n, carry, xOf(n)); }).join('');
+      html += '<div class="ou-row' + (carry ? ' ou-carry-row' : '') + '" style="width:' + sheetW + 'px">' +
+        '<div class="ou-row-label">' + genText(g) + '世</div>' +
+        '<div class="ou-cells">' + cells + '</div>' +
+        '</div>';
+    });
+    document.getElementById('ouGraph').innerHTML = html;
+    document.getElementById('ouBan').textContent = '怀宁何氏族谱　卷三　' + page.label;
+    var g0 = page.gens[0], g1 = page.gens[page.gens.length - 1];
+    document.getElementById('ouFoot').textContent =
+      (idx === 1 ? '此图上格重出五世，承接前图　·　' : '') + genText(g0) + '世至' + genText(g1) + '世　共 ' +
+      page.gens.reduce(function (sum, g) { return sum + (byGen[g] || []).length; }, 0) + ' 人';
+
+    // 只画父子两端都在本图内的关系；跨图（五世→六世）留给第二图的承接行
+    var groups = [];
+    flat.forEach(function (n) {
+      if (!visible[n.id]) return;
+      var kids = (n.children || []).filter(function (k) { return visible[k.id]; });
+      if (kids.length) groups.push({ parent: n.id, children: kids.map(function (k) { return k.id; }) });
+    });
+    var graph = document.getElementById('ouGraph');
+    if (document.getElementById('lineToggle').checked) {
+      window.LineageLines.draw(graph, groups, { svgClass: 'ou-lines', anchor: '.ou-name' });
+    } else {
+      var old = graph.querySelector('svg.ou-lines');
+      if (old) old.innerHTML = '';
+    }
+  }
+
+  document.getElementById('graphPage').addEventListener('change', function (e) {
+    render(Number(e.target.value) || 0);
+  });
+  document.getElementById('lineToggle').addEventListener('change', function () {
+    render(Number(document.getElementById('graphPage').value) || 0);
+  });
+  window.addEventListener('resize', function () {
+    render(Number(document.getElementById('graphPage').value) || 0);
+  });
+  render(0);
+}());
+</script>
+</body>
+</html>

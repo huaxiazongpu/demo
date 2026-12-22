@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>检索 · 华夏总谱</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-seal">谱</span>
+      <span class="brand-text"><strong>华夏总谱</strong><span>各姓氏宗谱 · 公开检索与浏览</span></span>
+    </a>
+    <nav class="site-nav">
+      <a href="index.html">首页</a>
+      <a href="surname.html">姓氏</a>
+      <a href="genealogy.html">谱库</a>
+      <a href="tree.html">世系</a>
+      <a class="active" href="search.html">检索</a>
+      <a href="about.html">关于</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap wrap-narrow">
+  <div class="crumb"><a href="index.html">首页</a><span class="sep">›</span>检索</div>
+  <div class="demo-note">演示数据：检索结果为虚构示例，按 URL 参数从全部人物里过滤，关键词做简单高亮。</div>
+
+  <div class="page-head">
+    <h1>查谱</h1>
+    <p>可按姓名、字、号、籍贯检索。同名人物会标出所属谱书与世代，注意区分。</p>
+  </div>
+
+  <form class="search-bar" action="search.html" method="get">
+    <input id="q" type="text" name="q" placeholder="输入姓名或字，例如：何廷芳">
+    <select name="id" id="surnameSel"><option value="">全部姓氏</option></select>
+    <select name="book" id="bookSel"><option value="">全部谱书</option></select>
+    <button class="btn" type="submit">检索</button>
+  </form>
+
+  <section class="card pad">
+    <h2 class="section-title">检索结果 <span class="small muted" id="resultCount" style="font-weight:400"></span></h2>
+    <div id="results"></div>
+  </section>
+</main>
+<footer class="site-footer">华夏总谱 · 演示页面 · 所有数据均为虚构，仅用于界面展示</footer>
+
+<script src="data/bundle.js"></script>
+<script src="assets/data.js"></script>
+<script>
+(function () {
+  'use strict';
+  var DB = window.DemoDB;
+  var esc = function (s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  };
+  var params = new URLSearchParams(location.search);
+  var q = params.get('q') || '';
+  var sid = params.get('id') || '';
+  var gid = params.get('book') || '';
+
+  var surnames = DB.all('surnames');
+  var surnameSel = document.getElementById('surnameSel');
+  surnames.forEach(function (s) {
+    var opt = document.createElement('option');
+    opt.value = s.id; opt.textContent = s.name + '氏';
+    if (s.id === sid) opt.selected = true;
+    surnameSel.appendChild(opt);
+  });
+  var bookSel = document.getElementById('bookSel');
+  DB.all('genealogies').forEach(function (g) {
+    var opt = document.createElement('option');
+    opt.value = g.id; opt.textContent = g.name;
+    if (g.id === gid) opt.selected = true;
+    bookSel.appendChild(opt);
+  });
+
+  document.getElementById('q').value = q;
+  var hits = DB.search(q, sid, gid);
+  document.getElementById('resultCount').textContent =
+    (q ? '关键词「' + q + '」· ' : '') + '共 ' + hits.length + ' 条';
+
+  function highlight(name) {
+    if (!q || name.indexOf(q) === -1) return esc(name);
+    var i = name.indexOf(q);
+    return esc(name.slice(0, i)) + '<mark>' + esc(q) + '</mark>' + esc(name.slice(i + q.length));
+  }
+
+  var html = '';
+  hits.slice(0, 60).forEach(function (p) {
+    var g = DB.genealogy(p.genealogy_id);
+    var s = g ? DB.surname(g.surname_id) : null;
+    var gen = DB.genLabel(p.id);
+    html += '<div class="result-item"><h3><a class="result-name" href="person.html?id=' +
+      encodeURIComponent(p.id) + '">' + highlight(p.name) + '</a> ' +
+      (gen ? '<span class="tag tag-red">' + esc(gen) + '</span>' : '') + '</h3>' +
+      '<p>' + esc((p.alias || []).join('、')) + '，' + DB.years(p) + ' · ' +
+      esc(p.spouse || '') + ' · <a href="genealogy.html?id=' + encodeURIComponent(p.genealogy_id) + '">' +
+      esc(g ? g.name : p.genealogy_id) + '</a>' +
+      (s ? '（' + esc(s.name) + '氏）' : '') + '</p></div>';
+  });
+  if (!hits.length) {
+    html = '<div class="empty-state"><p>没有匹配的人物。</p>' +
+      '<p class="small muted">换个关键词试试，或者从这些词开始：' +
+      ['何', '廷芳', '王', '张'].map(function (k) {
+        return '<a href="search.html?q=' + encodeURIComponent(k) + '">' + esc(k) + '</a>';
+      }).join(' · ') + '</p></div>';
+  }
+  if (hits.length > 60) html += '<p class="small muted">结果较多，只显示前 60 条。</p>';
+  document.getElementById('results').innerHTML = html;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>谱书 · 华夏总谱</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-seal">谱</span>
+      <span class="brand-text"><strong>华夏总谱</strong><span>各姓氏宗谱 · 公开检索与浏览</span></span>
+    </a>
+    <nav class="site-nav">
+      <a href="index.html">首页</a>
+      <a href="surname.html">姓氏</a>
+      <a class="active" href="genealogy.html">谱库</a>
+      <a href="tree.html">世系</a>
+      <a href="search.html">检索</a>
+      <a href="about.html">关于</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="crumb" id="crumb"></div>
+  <div class="demo-note">演示数据：谱书信息与世系人物均为虚构。地址栏加 <code>?id=谱书ID</code> 可切换，例如 <a href="genealogy.html?id=he-2024">怀宁何氏族谱</a>、<a href="genealogy.html?id=wang-2024">太原王氏支谱</a>。</div>
+  <div id="app"></div>
+</main>
+<footer class="site-footer">华夏总谱 · 演示页面 · 所有数据均为虚构，仅用于界面展示</footer>
+
+<script src="data/bundle.js"></script>
+<script src="assets/data.js"></script>
+<script>
+(function () {
+  'use strict';
+  var DB = window.DemoDB;
+  var esc = function (s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  };
+  var app = document.getElementById('app');
+  var crumb = document.getElementById('crumb');
+  var id = new URLSearchParams(location.search).get('id') || 'he-2024';
+  var g = DB.genealogy(id);
+
+  if (!g) {
+    crumb.innerHTML = '<a href="index.html">首页</a><span class="sep">›</span>谱库';
+    app.innerHTML = '<div class="card pad"><h1>没有找到这部谱</h1><p class="muted">回 <a href="index.html">首页</a> 选一部谱。</p></div>';
+    return;
+  }
+  var s = DB.surname(g.surname_id);
+  document.title = g.name + ' · 华夏总谱';
+  crumb.innerHTML = '<a href="index.html">首页</a><span class="sep">›</span>' +
+    '<a href="surname.html?id=' + encodeURIComponent(s ? s.id : '') + '">' + esc(s ? s.name : '') + '氏</a>' +
+    '<span class="sep">›</span>' + esc(g.name);
+
+  var persons = DB.byGenealogy(g.id);
+  var first = persons[0];
+  var examples = persons.slice(0, 6);
+  var hasTree = g.id === DB.mainGenealogy;
+
+  var html = '<div class="page-head" style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">' +
+    '<div><h1>' + esc(g.name) + '</h1><p>' + esc(g.era || '') + ' · ' + esc(g.place || '') +
+    ' · 已录 ' + persons.length + ' 人</p></div>' +
+    (hasTree ? '<a class="btn" href="tree.html">查看世系图 →</a>' : '') + '</div><div class="cols"><div>';
+
+  html += '<section class="card pad" style="margin-bottom:18px"><h2 class="section-title">谱书概览</h2>' +
+    '<table class="meta-table">' +
+    '<tr><th>谱名</th><td>' + esc(g.name) + '</td></tr>' +
+    '<tr><th>支派</th><td>' + esc(g.branch || '') + '</td></tr>' +
+    '<tr><th>版本</th><td>' + esc(g.version || '') + '</td></tr>' +
+    '<tr><th>始迁祖</th><td>' + (first ? '<a href="person.html?id=' + encodeURIComponent(first.id) + '">' + esc(first.name) + '</a>（' +
+      esc((first.alias || []).join('、')) + '，' + DB.years(first) + '）' : '未详') + '</td></tr>' +
+    '<tr><th>编者</th><td>' + esc(g.editor || '') + '</td></tr>' +
+    '<tr><th>来源</th><td>' + esc(g.source_type || '') + '</td></tr>' +
+    '<tr><th>收录范围</th><td>' + persons.length + ' 条人物条目，含配偶与子女</td></tr>' +
+    '</table></section>';
+
+  html += '<section class="card pad"><h2 class="section-title">卷次目录</h2><ul class="volume-list">';
+  g.volumes.forEach(function (v) {
+    html += '<li><a href="' + (hasTree ? 'tree.html' : 'search.html?id=' + encodeURIComponent(s ? s.id : '')) +
+      '"><span class="vol-no">卷' + v.no + '</span>' + esc(v.title) + '</a><span>' + v.pages + ' 页</span></li>';
+  });
+  html += '</ul></section></div>';
+
+  html += '<aside class="card pad"><h2 class="section-title">从这里开始看</h2>' +
+    '<p class="small muted">世系图按世代一层层展开，点姓名看人物详情，点左侧方框折叠分支。</p>' +
+    (hasTree ? '<a class="btn btn-sm" href="tree.html" style="margin-bottom:18px">进入世系图</a>' : '') +
+    '<hr class="aside-sep">' +
+    '<h2 class="section-title">人物举例</h2>';
+  examples.forEach(function (p) {
+    var med = DB.media(p.id).filter(function (m) { return m.type === 'portrait'; })[0];
+    html += '<div class="mini-person">' + (med ? '<img class="mini-photo" src="' + esc(med.src) + '" alt="">' : '') +
+      '<div class="mini-body"><a href="person.html?id=' + encodeURIComponent(p.id) + '">' + esc(p.name) + '</a>（' +
+      esc(DB.genLabel(p.id) || p.rank || '') + '）<br>' +
+      esc(p.spouse || '') + ' · ' + DB.years(p) + '</div></div>';
+  });
+  html += '<hr class="aside-sep">' +
+    '<p class="small muted">条目都可回溯到卷次和页码，方便对照原谱。</p></aside></div>';
+  app.innerHTML = html;
+})();
+</script>
+</body>
+</html>

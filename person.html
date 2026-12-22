@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人物 · 华夏总谱</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-seal">谱</span>
+      <span class="brand-text"><strong>华夏总谱</strong><span>各姓氏宗谱 · 公开检索与浏览</span></span>
+    </a>
+    <nav class="site-nav">
+      <a href="index.html">首页</a>
+      <a href="surname.html">姓氏</a>
+      <a href="genealogy.html">谱库</a>
+      <a href="tree.html">世系</a>
+      <a href="search.html">检索</a>
+      <a href="about.html">关于</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap wrap-narrow">
+  <div class="crumb" id="crumb"></div>
+  <div class="demo-note">演示数据：人物、照片、影像、自传与评价均为虚构素材，仅用于展示资料形态。地址栏加 <code>?id=人物ID</code> 可查看任意人物，例如 <a href="person.html?id=he-2024-p0009">何廷芳</a>、<a href="person.html?id=he-2024-p0033">何鸿钧</a>。</div>
+  <div id="app"></div>
+</main>
+<footer class="site-footer">华夏总谱 · 演示页面 · 所有数据均为虚构，仅用于界面展示</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true"><img src="" alt="照片大图"></div>
+
+<script src="data/bundle.js"></script>
+<script src="assets/data.js"></script>
+<script>
+(function () {
+  'use strict';
+  var DB = window.DemoDB;
+  var app = document.getElementById('app');
+  var crumb = document.getElementById('crumb');
+  var params = new URLSearchParams(location.search);
+  var id = params.get('id');
+  var esc = function (s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  };
+
+  function personLink(p, text) {
+    return '<a href="person.html?id=' + encodeURIComponent(p.id) + '">' + esc(text || p.name) + '</a>';
+  }
+
+  // 关系类型配色：父母 / 子女 / 配偶 / 兄弟姐妹
+  function relClass(t) {
+    if (t === '父' || t === '母') return ' rel-parent';
+    if (t === '子' || t === '女') return ' rel-child';
+    if (t === '配' || t === '妻' || t === '夫') return ' rel-spouse';
+    if (t === '兄弟' || t === '姊妹') return ' rel-sib';
+    return '';
+  }
+
+  function renderIndex() {
+    crumb.innerHTML = '<a href="index.html">首页</a><span class="sep">›</span>人物索引';
+    var list = DB.all('persons');
+    var groups = {};
+    list.forEach(function (p) {
+      var g = DB.genealogy(p.genealogy_id);
+      var key = g ? g.name : p.genealogy_id;
+      (groups[key] = groups[key] || []).push(p);
+    });
+    var html = '<div class="page-head"><h1>人物索引</h1><p>共 ' + list.length +
+      ' 条虚构人物条目。点姓名查看该人的生平、自传、照片、评价与来源。</p></div>';
+    Object.keys(groups).forEach(function (name) {
+      html += '<section class="card pad" style="margin-bottom:18px"><h2 class="section-title">' + esc(name) + '</h2><div class="surname-grid">';
+      groups[name].forEach(function (p) {
+        html += '<a class="card surname-card" href="person.html?id=' + encodeURIComponent(p.id) +
+          '" title="' + esc(p.name + ' · ' + DB.years(p)) + '"><span class="big" style="font-size:20px">' +
+          esc(p.name) + '</span><small>' + esc(DB.years(p)) + '</small></a>';
+      });
+      html += '</div></section>';
+    });
+    app.innerHTML = html;
+  }
+
+  function renderMissing() {
+    crumb.innerHTML = '<a href="index.html">首页</a><span class="sep">›</span>人物';
+    app.innerHTML = '<div class="card pad"><h1>没有找到这个人</h1><p class="muted">ID「' + esc(id) +
+      '」不在演示数据里。可以回 <a href="search.html">检索页</a> 按姓名查，或看 <a href="person.html">人物索引</a>。</p></div>';
+  }
+
+  function renderPerson(p) {
+    var g = DB.genealogy(p.genealogy_id);
+    var s = g ? DB.surname(g.surname_id) : null;
+    var crumbs = ['<a href="index.html">首页</a>'];
+    if (s) crumbs.push('<a href="surname.html?id=' + encodeURIComponent(s.id) + '">' + esc(s.name) + '氏</a>');
+    if (g) crumbs.push('<a href="genealogy.html?id=' + encodeURIComponent(g.id) + '">' + esc(g.name) + '</a>');
+    crumbs.push('<a href="tree.html">世系图</a>');
+    crumbs.push(esc(p.name));
+    crumb.innerHTML = crumbs.join('<span class="sep">›</span>');
+    document.title = p.name + ' · ' + (g ? g.name + ' · ' : '') + '华夏总谱';
+
+    var alias = (p.alias || []).join('、');
+    var gen = DB.genLabel(p.id);
+    var media = DB.media(p.id);
+    var portrait = media.filter(function (m) { return m.type === 'portrait' && /\.png$/.test(m.src); })[0] ||
+      media.filter(function (m) { return m.type === 'portrait'; })[0];
+    // 照片墙收：非肖像图 + 非 mp4 的封面/模板图；mp4 单独用播放器
+    var photos = media.filter(function (m) {
+      return m.type !== 'portrait' && !(m.type === 'video' && /\.mp4$/.test(m.src));
+    });
+    var videos = media.filter(function (m) { return m.type === 'video' && /\.mp4$/.test(m.src); });
+    var memoir = DB.memoir(p.id);
+    var evals = DB.evaluations(p.id);
+    var rels = DB.relations(p.id);
+    var source = DB.source(p.id);
+
+    var html = '';
+    // 头部
+    html += '<section class="card person-hero">';
+    html += '<img class="person-photo" src="' + esc(portrait ? portrait.src : 'assets/avatars/' + p.id + '-portrait.svg') +
+      '" alt="' + esc(p.name) + '肖像（示意）">';
+    html += '<div><h1>' + esc(p.name) + '</h1>';
+    html += '<div class="sub">' + esc([p.gender === 'female' ? '女' : '男', alias, DB.years(p),
+      g ? g.place || '' : '', gen, p.rank].filter(Boolean).join(' · ')) + '</div>';
+    html += '<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">';
+    html += '<span class="tag tag-red">' + esc(p.spouse || '配氏未详') + '</span>';
+    html += '<span class="tag">' + esc(p.native_place || '籍贯未详') + '</span>';
+    if (memoir) html += '<span class="tag">有自述</span>';
+    if (photos.length) html += '<span class="tag">有照片</span>';
+    if (videos.length) html += '<span class="tag">有影像</span>';
+    html += '<span class="tag">' + esc(p.visibility === 'public' ? '公开' : '登录后可见') + '</span>';
+    html += '</div></div></section>';
+
+    // 锚点导航
+    html += '<nav class="section-nav">' +
+      '<a href="#bio">生平</a><a href="#memoir">自传</a><a href="#media">照片与影像</a>' +
+      '<a href="#comments">他人评价</a><a href="#relations">亲属关系</a><a href="#sources">来源</a></nav>';
+
+    html += '<div class="cols"><div>';
+
+    // 生平
+    html += '<section class="card pad" id="bio" style="margin-bottom:18px"><h2 class="section-title">生平</h2>';
+    (p.bio || '').split(/\n+/).forEach(function (para) {
+      if (para.trim()) html += '<p>' + esc(para) + '</p>';
+    });
+    html += '</section>';
+
+    // 自传
+    html += '<section class="card pad" id="memoir" style="margin-bottom:18px"><h2 class="section-title">自传 · 自述</h2>';
+    if (memoir) {
+      html += '<blockquote class="quote-block">';
+      memoir.text.split(/\n+/).forEach(function (para) {
+        if (para.trim()) html += '<p>' + esc(para) + '</p>';
+      });
+      html += '<div class="quote-sign">—— ' + esc(p.name) + ' 自述' +
+        (memoir.note ? '（' + esc(memoir.note) + '）' : '') + '</div></blockquote>';
+    } else {
+      html += '<p class="muted">这条人物条目没有收录自述。</p>';
+    }
+    html += '</section>';
+
+    // 照片与影像：.mp4 用播放器，其余按图片展示，真实素材与模板图都保留
+    html += '<section class="card pad" id="media" style="margin-bottom:18px"><h2 class="section-title">照片与影像</h2>';
+    videos.forEach(function (m) {
+      html += '<video class="media-video" controls preload="metadata" poster="' +
+        esc(m.poster || '') + '">' +
+        '<source src="' + esc(m.src) + '" type="video/mp4">当前浏览器不支持视频播放。</video>';
+      html += '<p class="small muted" style="margin:8px 0 0">' + esc(m.caption) +
+        '：演示素材，非真实历史影像。</p>';
+    });
+    if (photos.length) {
+      html += '<div class="media-grid">';
+      photos.forEach(function (m) {
+        html += '<figure class="media-item"><img src="' + esc(m.src) + '" alt="' + esc(m.caption) + '">' +
+          '<figcaption>' + esc(m.caption) + '</figcaption></figure>';
+      });
+      html += '</div>';
+    }
+    if (!photos.length && !videos.length) html += '<p class="muted">这条人物条目没有收录照片或影像。</p>';
+    html += '<p class="small muted" style="margin:10px 0 0">点照片可放大查看。真实演示素材与模板图都保留在页面里，均非真实历史影像。</p>';
+    html += '</section>';
+
+    // 他人评价
+    html += '<section class="card pad" id="comments" style="margin-bottom:18px"><h2 class="section-title">他人评价</h2>';
+    if (evals.length) {
+      evals.forEach(function (e) {
+        html += '<div class="eval-item"><p>“' + esc(e.text) + '”</p>' +
+          '<div class="eval-author">' + esc(e.author) + ' · ' + esc(e.relation) +
+          '<span>' + esc(e.source || '') + '</span></div></div>';
+      });
+    } else {
+      html += '<p class="muted">这条人物条目没有收录他人评价。</p>';
+    }
+    html += '</section>';
+
+    // 亲属关系
+    html += '<section class="card pad" id="relations"><h2 class="section-title">亲属关系</h2>';
+    if (rels.length) {
+      html += '<ul class="relation-list">';
+      rels.forEach(function (r) {
+        var who = r.person ? personLink(r.person) + '（' + esc(DB.years(r.person)) + '）' : esc(r.name);
+        html += '<li><span class="rel-type' + relClass(r.type) + '">' + esc(r.type) + '</span><span>' + who + '</span></li>';
+      });
+      html += '</ul>';
+    } else {
+      html += '<p class="muted">这条人物条目没有录入亲属关系。</p>';
+    }
+    html += '</section></div>';
+
+    // 侧栏：来源
+    html += '<aside class="card pad" id="sources"><h2 class="section-title">来源出处</h2>';
+    if (source) {
+      html += '<div class="source-item"><b>' + esc(source.vol) + '</b><br><span class="muted">' +
+        esc(source.page) + '，' + esc(source.quote) + '</span></div>';
+    }
+    html += '<div class="source-item"><b>自述与评价</b><br><span class="muted">' +
+      (memoir ? '含本人自述' : '无自述') + '、' + evals.length + ' 条他人评价</span></div>';
+    html += '<hr class="aside-sep">';
+    html += '<h2 class="section-title">所属谱书</h2>';
+    if (g) {
+      html += '<p class="small"><a href="genealogy.html?id=' + encodeURIComponent(g.id) + '">' + esc(g.name) + '</a><br>' +
+        '<span class="muted">' + esc(g.version || '') + '</span></p>';
+    }
+    html += '<a class="btn btn-ghost btn-sm" href="tree.html" style="margin-top:12px">返回世系图</a>';
+    html += '<p class="small muted" style="margin-top:16px">发现条目有误？请到录入端提交更正，本站不直接改谱。</p>';
+    html += '</aside></div>';
+
+    app.innerHTML = html;
+    bindLightbox();
+  }
+
+  function bindLightbox() {
+    var box = document.getElementById('lightbox');
+    if (!box) return;
+    var big = box.querySelector('img');
+    app.querySelectorAll('.media-item img').forEach(function (img) {
+      img.addEventListener('click', function () {
+        big.src = img.src; big.alt = img.alt;
+        box.classList.add('show'); box.setAttribute('aria-hidden', 'false');
+      });
+    });
+    box.onclick = function () { box.classList.remove('show'); box.setAttribute('aria-hidden', 'true'); };
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      var box = document.getElementById('lightbox');
+      if (box) { box.classList.remove('show'); box.setAttribute('aria-hidden', 'true'); }
+    }
+  });
+
+  if (!id) renderIndex();
+  else {
+    var p = DB.person(id);
+    if (p) renderPerson(p); else renderMissing();
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "generated_by": "tools/generate_demo_data.py",
+  "note": "全部数据虚构；头像与图片为名字+颜色模板生成的 SVG",
+  "counts": {
+    "surnames": 12,
+    "genealogies": 38,
+    "persons": 109,
+    "relations": 177,
+    "sources": 109,
+    "media": 367,
+    "memoirs": 109,
+    "evaluations": 111,
+    "users": 4,
+    "avatar_svg": 109,
+    "photo_svg": 257
+  }
+}

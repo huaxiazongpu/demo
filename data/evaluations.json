@@ -1,0 +1,890 @@
+[
+  {
+    "id": "eval-1",
+    "person_id": "he-2024-p0009",
+    "author": "何绍庭",
+    "relation": "长子",
+    "text": "父亲管族里的事，从不说自己累。修谱那年冬天，他夜里就着油灯核稿，眼睛熬红了也不肯歇。",
+    "source": "口述，1998 年整理"
+  },
+  {
+    "id": "eval-2",
+    "person_id": "he-2024-p0009",
+    "author": "何廷玉",
+    "relation": "弟",
+    "text": "兄长性子温，却有几分执拗。谱上一个生卒年对不上，他能翻遍旧契去找。",
+    "source": "族谱附记"
+  },
+  {
+    "id": "eval-3",
+    "person_id": "he-2024-p0009",
+    "author": "何承业",
+    "relation": "族中长辈",
+    "text": "兰谷办事公道。村里两家争地界，都愿意请他写个字据，他写完了还要念给两边听。",
+    "source": "族人口传"
+  },
+  {
+    "id": "eval-he-2024-p0001",
+    "person_id": "he-2024-p0001",
+    "author": "兰谷",
+    "relation": "后裔",
+    "text": "何文渊为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2024-p0002",
+    "person_id": "he-2024-p0002",
+    "author": "慕周",
+    "relation": "后裔",
+    "text": "何宗翰为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2024-p0005",
+    "person_id": "he-2024-p0005",
+    "author": "绳武",
+    "relation": "邻人",
+    "text": "何承祖为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2024-p0017",
+    "person_id": "he-2024-p0017",
+    "author": "星舟",
+    "relation": "族人",
+    "text": "何绍庭为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2024-p0033",
+    "person_id": "he-2024-p0033",
+    "author": "寿岩",
+    "relation": "后裔",
+    "text": "何鸿钧为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2024-p0034",
+    "person_id": "he-2024-p0034",
+    "author": "寿岩",
+    "relation": "族人",
+    "text": "何鸿磐为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2024-p0018",
+    "person_id": "he-2024-p0018",
+    "author": "绳武",
+    "relation": "后裔",
+    "text": "何绍棠为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2024-p0035",
+    "person_id": "he-2024-p0035",
+    "author": "砚田",
+    "relation": "邻人",
+    "text": "何鸿藻为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2024-p0010",
+    "person_id": "he-2024-p0010",
+    "author": "济之",
+    "relation": "族人",
+    "text": "何廷玉为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2024-p0019",
+    "person_id": "he-2024-p0019",
+    "author": "砚田",
+    "relation": "族人",
+    "text": "何绍椿为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2024-p0036",
+    "person_id": "he-2024-p0036",
+    "author": "启后",
+    "relation": "族人",
+    "text": "何鸿逵为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2024-p0037",
+    "person_id": "he-2024-p0037",
+    "author": "启后",
+    "relation": "邻人",
+    "text": "何鸿逑为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2024-p0006",
+    "person_id": "he-2024-p0006",
+    "author": "济之",
+    "relation": "族人",
+    "text": "何承业为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2024-p0011",
+    "person_id": "he-2024-p0011",
+    "author": "济之",
+    "relation": "族人",
+    "text": "何廷瑞为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2024-p0020",
+    "person_id": "he-2024-p0020",
+    "author": "守拙",
+    "relation": "后裔",
+    "text": "何绍康为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2024-p0038",
+    "person_id": "he-2024-p0038",
+    "author": "启后",
+    "relation": "后裔",
+    "text": "何鸿铭为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2024-p0007",
+    "person_id": "he-2024-p0007",
+    "author": "绳武",
+    "relation": "邻人",
+    "text": "何承先为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2024-p0012",
+    "person_id": "he-2024-p0012",
+    "author": "济之",
+    "relation": "邻人",
+    "text": "何廷桂为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2024-p0021",
+    "person_id": "he-2024-p0021",
+    "author": "守拙",
+    "relation": "后裔",
+    "text": "何绍铭为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2024-p0039",
+    "person_id": "he-2024-p0039",
+    "author": "寿岩",
+    "relation": "后裔",
+    "text": "何鸿业为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2024-p0040",
+    "person_id": "he-2024-p0040",
+    "author": "鸿钧",
+    "relation": "族人",
+    "text": "何鸿文为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2024-p0013",
+    "person_id": "he-2024-p0013",
+    "author": "嘉谋",
+    "relation": "邻人",
+    "text": "何廷楹为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2024-p0022",
+    "person_id": "he-2024-p0022",
+    "author": "嘉谋",
+    "relation": "后裔",
+    "text": "何绍彭为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2024-p0003",
+    "person_id": "he-2024-p0003",
+    "author": "济之",
+    "relation": "族人",
+    "text": "何宗白为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2024-p0008",
+    "person_id": "he-2024-p0008",
+    "author": "星舟",
+    "relation": "邻人",
+    "text": "何承志为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2024-p0014",
+    "person_id": "he-2024-p0014",
+    "author": "廷芳",
+    "relation": "后裔",
+    "text": "何廷槐为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2024-p0023",
+    "person_id": "he-2024-p0023",
+    "author": "廷芳",
+    "relation": "族人",
+    "text": "何绍庚为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2024-p0041",
+    "person_id": "he-2024-p0041",
+    "author": "鸿钧",
+    "relation": "邻人",
+    "text": "何鸿猷为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2024-p0015",
+    "person_id": "he-2024-p0015",
+    "author": "鸿钧",
+    "relation": "邻人",
+    "text": "何廷樟为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2024-p0024",
+    "person_id": "he-2024-p0024",
+    "author": "兰谷",
+    "relation": "邻人",
+    "text": "何绍箕为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2024-p0004",
+    "person_id": "he-2024-p0004",
+    "author": "兰谷",
+    "relation": "后裔",
+    "text": "何宗岳为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2024-p0016",
+    "person_id": "he-2024-p0016",
+    "author": "静庵",
+    "relation": "后裔",
+    "text": "何承乾为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2024-p0025",
+    "person_id": "he-2024-p0025",
+    "author": "墨卿",
+    "relation": "族人",
+    "text": "何廷栋为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2024-p0026",
+    "person_id": "he-2024-p0026",
+    "author": "守拙",
+    "relation": "后裔",
+    "text": "何绍庭为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2022-01-p0001",
+    "person_id": "he-2022-01-p0001",
+    "author": "承祖",
+    "relation": "邻人",
+    "text": "何兰英为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2022-01-p0002",
+    "person_id": "he-2022-01-p0002",
+    "author": "绍庭",
+    "relation": "族人",
+    "text": "何绍庭为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2021-02-p0001",
+    "person_id": "he-2021-02-p0001",
+    "author": "星舟",
+    "relation": "邻人",
+    "text": "何星舟为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2021-02-p0002",
+    "person_id": "he-2021-02-p0002",
+    "author": "济之",
+    "relation": "邻人",
+    "text": "何济之为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2020-03-p0001",
+    "person_id": "he-2020-03-p0001",
+    "author": "文渊",
+    "relation": "邻人",
+    "text": "何文渊为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2020-03-p0002",
+    "person_id": "he-2020-03-p0002",
+    "author": "云亭",
+    "relation": "邻人",
+    "text": "何云亭为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2023-04-p0001",
+    "person_id": "he-2023-04-p0001",
+    "author": "砚田",
+    "relation": "后裔",
+    "text": "何慧敏为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2023-04-p0002",
+    "person_id": "he-2023-04-p0002",
+    "author": "济之",
+    "relation": "邻人",
+    "text": "何济之为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2022-05-p0001",
+    "person_id": "he-2022-05-p0001",
+    "author": "兰谷",
+    "relation": "邻人",
+    "text": "何兰谷为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-he-2022-05-p0002",
+    "person_id": "he-2022-05-p0002",
+    "author": "墨卿",
+    "relation": "族人",
+    "text": "何墨卿为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-wang-2024-p0001",
+    "person_id": "wang-2024-p0001",
+    "author": "墨卿",
+    "relation": "族人",
+    "text": "王碧云为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-wang-2024-p0002",
+    "person_id": "wang-2024-p0002",
+    "author": "寿岩",
+    "relation": "族人",
+    "text": "王寿岩为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-wang-2022-01-p0001",
+    "person_id": "wang-2022-01-p0001",
+    "author": "承祖",
+    "relation": "邻人",
+    "text": "王兰英为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-wang-2022-01-p0002",
+    "person_id": "wang-2022-01-p0002",
+    "author": "启后",
+    "relation": "族人",
+    "text": "王彩凤为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-wang-2021-02-p0001",
+    "person_id": "wang-2021-02-p0001",
+    "author": "慕周",
+    "relation": "族人",
+    "text": "王秀芝为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-wang-2021-02-p0002",
+    "person_id": "wang-2021-02-p0002",
+    "author": "济之",
+    "relation": "后裔",
+    "text": "王雁玲为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-wang-2020-03-p0001",
+    "person_id": "wang-2020-03-p0001",
+    "author": "文渊",
+    "relation": "后裔",
+    "text": "王文渊为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-wang-2020-03-p0002",
+    "person_id": "wang-2020-03-p0002",
+    "author": "嘉谋",
+    "relation": "族人",
+    "text": "王冬梅为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-wang-2023-04-p0001",
+    "person_id": "wang-2023-04-p0001",
+    "author": "鸿钧",
+    "relation": "邻人",
+    "text": "王鸿钧为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-wang-2023-04-p0002",
+    "person_id": "wang-2023-04-p0002",
+    "author": "寿岩",
+    "relation": "后裔",
+    "text": "王春桃为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-zhang-2024-p0001",
+    "person_id": "zhang-2024-p0001",
+    "author": "文渊",
+    "relation": "邻人",
+    "text": "张文渊为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-zhang-2024-p0002",
+    "person_id": "zhang-2024-p0002",
+    "author": "绍庭",
+    "relation": "邻人",
+    "text": "张绍庭为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-zhang-2022-01-p0001",
+    "person_id": "zhang-2022-01-p0001",
+    "author": "嘉谋",
+    "relation": "后裔",
+    "text": "张嘉谋为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-zhang-2022-01-p0002",
+    "person_id": "zhang-2022-01-p0002",
+    "author": "墨卿",
+    "relation": "族人",
+    "text": "张碧云为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-zhang-2021-02-p0001",
+    "person_id": "zhang-2021-02-p0001",
+    "author": "云亭",
+    "relation": "后裔",
+    "text": "张云亭为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-zhang-2021-02-p0002",
+    "person_id": "zhang-2021-02-p0002",
+    "author": "绍庭",
+    "relation": "族人",
+    "text": "张月华为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-zhang-2020-03-p0001",
+    "person_id": "zhang-2020-03-p0001",
+    "author": "兰谷",
+    "relation": "族人",
+    "text": "张兰谷为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-zhang-2020-03-p0002",
+    "person_id": "zhang-2020-03-p0002",
+    "author": "鸿钧",
+    "relation": "族人",
+    "text": "张佩兰为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-zhang-2023-04-p0001",
+    "person_id": "zhang-2023-04-p0001",
+    "author": "绍庭",
+    "relation": "后裔",
+    "text": "张月华为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-zhang-2023-04-p0002",
+    "person_id": "zhang-2023-04-p0002",
+    "author": "墨卿",
+    "relation": "后裔",
+    "text": "张墨卿为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-liu-2024-p0001",
+    "person_id": "liu-2024-p0001",
+    "author": "济之",
+    "relation": "邻人",
+    "text": "刘济之为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-liu-2024-p0002",
+    "person_id": "liu-2024-p0002",
+    "author": "廷芳",
+    "relation": "后裔",
+    "text": "刘廷芳为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-liu-2022-01-p0001",
+    "person_id": "liu-2022-01-p0001",
+    "author": "静庵",
+    "relation": "邻人",
+    "text": "刘静庵为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-liu-2022-01-p0002",
+    "person_id": "liu-2022-01-p0002",
+    "author": "慕周",
+    "relation": "邻人",
+    "text": "刘慕周为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-liu-2021-02-p0001",
+    "person_id": "liu-2021-02-p0001",
+    "author": "嘉谋",
+    "relation": "族人",
+    "text": "刘嘉谋为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-liu-2021-02-p0002",
+    "person_id": "liu-2021-02-p0002",
+    "author": "文渊",
+    "relation": "后裔",
+    "text": "刘文渊为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-liu-2020-03-p0001",
+    "person_id": "liu-2020-03-p0001",
+    "author": "寿岩",
+    "relation": "族人",
+    "text": "刘寿岩为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-liu-2020-03-p0002",
+    "person_id": "liu-2020-03-p0002",
+    "author": "济之",
+    "relation": "族人",
+    "text": "刘雁玲为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-chen-2024-p0001",
+    "person_id": "chen-2024-p0001",
+    "author": "宗翰",
+    "relation": "族人",
+    "text": "陈宗翰为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-chen-2024-p0002",
+    "person_id": "chen-2024-p0002",
+    "author": "文渊",
+    "relation": "后裔",
+    "text": "陈淑贞为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-chen-2022-01-p0001",
+    "person_id": "chen-2022-01-p0001",
+    "author": "墨卿",
+    "relation": "后裔",
+    "text": "陈碧云为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-chen-2022-01-p0002",
+    "person_id": "chen-2022-01-p0002",
+    "author": "绍庭",
+    "relation": "族人",
+    "text": "陈绍庭为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-chen-2021-02-p0001",
+    "person_id": "chen-2021-02-p0001",
+    "author": "嘉谋",
+    "relation": "邻人",
+    "text": "陈嘉谋为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-chen-2021-02-p0002",
+    "person_id": "chen-2021-02-p0002",
+    "author": "文渊",
+    "relation": "后裔",
+    "text": "陈淑贞为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-chen-2020-03-p0001",
+    "person_id": "chen-2020-03-p0001",
+    "author": "静庵",
+    "relation": "邻人",
+    "text": "陈桂芳为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-chen-2020-03-p0002",
+    "person_id": "chen-2020-03-p0002",
+    "author": "砚田",
+    "relation": "族人",
+    "text": "陈慧敏为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-yang-2024-p0001",
+    "person_id": "yang-2024-p0001",
+    "author": "墨卿",
+    "relation": "邻人",
+    "text": "杨墨卿为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-yang-2024-p0002",
+    "person_id": "yang-2024-p0002",
+    "author": "廷芳",
+    "relation": "邻人",
+    "text": "杨素琴为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-yang-2022-01-p0001",
+    "person_id": "yang-2022-01-p0001",
+    "author": "绍庭",
+    "relation": "族人",
+    "text": "杨月华为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-yang-2022-01-p0002",
+    "person_id": "yang-2022-01-p0002",
+    "author": "鸿钧",
+    "relation": "族人",
+    "text": "杨鸿钧为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-yang-2021-02-p0001",
+    "person_id": "yang-2021-02-p0001",
+    "author": "寿岩",
+    "relation": "邻人",
+    "text": "杨春桃为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-yang-2021-02-p0002",
+    "person_id": "yang-2021-02-p0002",
+    "author": "宗翰",
+    "relation": "族人",
+    "text": "杨婉清为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-zhao-2024-p0001",
+    "person_id": "zhao-2024-p0001",
+    "author": "云亭",
+    "relation": "邻人",
+    "text": "赵巧珍为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-zhao-2024-p0002",
+    "person_id": "zhao-2024-p0002",
+    "author": "启后",
+    "relation": "族人",
+    "text": "赵彩凤为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-zhao-2022-01-p0001",
+    "person_id": "zhao-2022-01-p0001",
+    "author": "文渊",
+    "relation": "邻人",
+    "text": "赵淑贞为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-zhao-2022-01-p0002",
+    "person_id": "zhao-2022-01-p0002",
+    "author": "维桢",
+    "relation": "后裔",
+    "text": "赵维桢为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-zhao-2021-02-p0001",
+    "person_id": "zhao-2021-02-p0001",
+    "author": "守拙",
+    "relation": "邻人",
+    "text": "赵守拙为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-zhao-2021-02-p0002",
+    "person_id": "zhao-2021-02-p0002",
+    "author": "承祖",
+    "relation": "邻人",
+    "text": "赵兰英为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-huang-2024-p0001",
+    "person_id": "huang-2024-p0001",
+    "author": "兰谷",
+    "relation": "后裔",
+    "text": "黄兰谷为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-huang-2024-p0002",
+    "person_id": "huang-2024-p0002",
+    "author": "启后",
+    "relation": "族人",
+    "text": "黄彩凤为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-huang-2022-01-p0001",
+    "person_id": "huang-2022-01-p0001",
+    "author": "维桢",
+    "relation": "邻人",
+    "text": "黄芸香为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-huang-2022-01-p0002",
+    "person_id": "huang-2022-01-p0002",
+    "author": "云亭",
+    "relation": "族人",
+    "text": "黄云亭为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-huang-2021-02-p0001",
+    "person_id": "huang-2021-02-p0001",
+    "author": "承祖",
+    "relation": "后裔",
+    "text": "黄承祖为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-huang-2021-02-p0002",
+    "person_id": "huang-2021-02-p0002",
+    "author": "启后",
+    "relation": "邻人",
+    "text": "黄启后为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-zhou-2024-p0001",
+    "person_id": "zhou-2024-p0001",
+    "author": "静庵",
+    "relation": "后裔",
+    "text": "周桂芳为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-zhou-2024-p0002",
+    "person_id": "zhou-2024-p0002",
+    "author": "墨卿",
+    "relation": "邻人",
+    "text": "周墨卿为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-zhou-2022-01-p0001",
+    "person_id": "zhou-2022-01-p0001",
+    "author": "维桢",
+    "relation": "后裔",
+    "text": "周维桢为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-zhou-2022-01-p0002",
+    "person_id": "zhou-2022-01-p0002",
+    "author": "墨卿",
+    "relation": "族人",
+    "text": "周碧云为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-wu-2024-p0001",
+    "person_id": "wu-2024-p0001",
+    "author": "墨卿",
+    "relation": "后裔",
+    "text": "吴碧云为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-wu-2024-p0002",
+    "person_id": "wu-2024-p0002",
+    "author": "鸿钧",
+    "relation": "族人",
+    "text": "吴佩兰为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-xu-2024-p0001",
+    "person_id": "xu-2024-p0001",
+    "author": "文渊",
+    "relation": "族人",
+    "text": "徐文渊为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-xu-2024-p0002",
+    "person_id": "xu-2024-p0002",
+    "author": "砚田",
+    "relation": "邻人",
+    "text": "徐砚田为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-sun-2024-p0001",
+    "person_id": "sun-2024-p0001",
+    "author": "绍庭",
+    "relation": "族人",
+    "text": "孙绍庭为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  },
+  {
+    "id": "eval-sun-2024-p0002",
+    "person_id": "sun-2024-p0002",
+    "author": "绍庭",
+    "relation": "邻人",
+    "text": "孙绍庭为人厚道，族中修谱、祭扫都肯出力，字迹也端正。",
+    "source": "模板文字"
+  }
+]

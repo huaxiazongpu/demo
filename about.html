@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>关于 · 华夏总谱</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.about-lead { font: 17px/1.9 var(--serif); color: var(--ink); margin: 0 0 26px; }
+.about-card { margin-bottom: 18px; }
+.about-card h2 { margin: 0 0 14px; font: 700 18px/1.4 var(--serif); color: var(--ink); padding-bottom: 10px; border-bottom: 1px solid var(--line-soft); }
+.about-card p { margin: 0 0 12px; font-size: 13px; line-height: 1.9; color: var(--ink-2); }
+.about-card p:last-child { margin-bottom: 0; }
+.about-card strong { color: var(--ink); }
+.about-list { margin: 0; padding-left: 20px; }
+.about-list li { font-size: 13px; line-height: 1.9; color: var(--ink-2); margin-bottom: 8px; }
+.about-list li:last-child { margin-bottom: 0; }
+.about-list li b { color: var(--red); font-family: var(--serif); }
+.about-note { background: var(--red-soft); border-left: 3px solid var(--red); padding: 14px 18px; font-size: 13px; line-height: 1.9; color: var(--ink-2); }
+.role-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.role-table th, .role-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line-soft); vertical-align: top; line-height: 1.7; }
+.role-table th { color: var(--ink); font-weight: 700; background: #f7f1e3; white-space: nowrap; }
+.role-table td { color: var(--ink-2); }
+.role-table tr:last-child th, .role-table tr:last-child td { border-bottom: 0; }
+
+/* 关于页：统一的模块序号与引言 */
+main { counter-reset: about-sec; }
+.about-lead { position: relative; margin: 0 0 28px; padding: 2px 0 2px 18px; border-left: 3px solid var(--gold); font: 17px/1.9 var(--serif); color: var(--ink); }
+.about-card { counter-increment: about-sec; }
+.about-card h2 { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; }
+.about-card h2::before { content: counter(about-sec); flex: 0 0 30px; width: 30px; height: 30px; border-radius: 50%; background: var(--red); color: #fffdf7; font: 700 14px/30px var(--serif); text-align: center; box-shadow: 0 2px 5px rgba(156, 59, 44, .25); }
+
+/* 开源与部署模块 */
+.repo-banner { display: flex; align-items: center; gap: 16px; margin: 18px 0 20px; padding: 16px 20px; border-radius: 4px; background: linear-gradient(135deg, #2f2922, #473b2f); color: var(--paper); text-decoration: none; transition: box-shadow .2s ease; }
+.repo-banner:hover { box-shadow: 0 8px 20px rgba(45, 35, 25, .28); }
+.repo-seal { flex: 0 0 44px; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--red); background: var(--red); color: #fffdf7; font: 700 20px/1 var(--serif); }
+.repo-info { flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.repo-info b { font: 600 15px/1.4 ui-monospace, Menlo, Consolas, monospace; color: #fffdf7; word-break: break-all; }
+.repo-info small { font-size: 11px; color: #d6cbb6; letter-spacing: .4px; }
+.repo-go { flex: 0 0 auto; padding: 7px 13px; border: 1px solid rgba(246, 241, 230, .45); border-radius: 3px; font-size: 12px; white-space: nowrap; transition: background .2s ease, border-color .2s ease; }
+.repo-banner:hover .repo-go { background: var(--red); border-color: var(--red); }
+
+.open-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+.open-point { padding: 14px 14px 15px; background: var(--paper-2); border: 1px solid var(--line-soft); }
+.open-num { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--red-soft); border: 1px solid rgba(156, 59, 44, .25); color: var(--red); font: 700 13px/1 var(--serif); }
+.open-point h3 { margin: 9px 0 6px; font: 700 14px/1.4 var(--serif); color: var(--ink); }
+.open-point p { margin: 0; font-size: 12px; line-height: 1.75; }
+
+.sync-box { padding: 16px 18px 14px; background: #f7f1e3; border: 1px solid var(--line); }
+.sync-box h3 { margin: 0 0 14px; font: 700 15px/1.4 var(--serif); color: var(--ink); }
+.sync-diagram { display: flex; align-items: center; gap: 14px; }
+.sync-node { flex: 0 0 148px; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 14px 10px; background: var(--paper-2); border: 1px solid var(--line); text-align: center; }
+.sync-node-mark { width: 32px; height: 32px; border-radius: 50%; background: var(--red); color: #fffdf7; font: 700 15px/32px var(--serif); }
+.sync-node b { font: 700 13px/1.4 var(--serif); color: var(--ink); }
+.sync-node small { font-size: 11px; color: var(--ink-3); }
+.sync-flows { flex: 1; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.sync-flow { display: flex; align-items: center; gap: 9px; padding: 9px 11px; border: 1px dashed var(--line); background: var(--paper-2); font-size: 12px; line-height: 1.6; color: var(--ink-2); }
+.sync-flow .ar-h, .sync-flow .ar-v { flex: 0 0 auto; color: var(--red); font: 700 18px/1 var(--serif); }
+.sync-flow .ar-v { display: none; }
+.sync-box .sync-note { margin: 14px 0 0; font-size: 12px; line-height: 1.8; color: var(--ink-3); }
+
+/* 数据共享模块 */
+.about-card code { font: 11.5px/1.6 ui-monospace, Menlo, Consolas, monospace; padding: 1px 5px; border: 1px solid var(--line-soft); border-radius: 3px; background: var(--paper-2); color: var(--ink); white-space: nowrap; }
+.api-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 4px 0 18px; }
+.api-table th, .api-table td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line-soft); vertical-align: top; line-height: 1.7; }
+.api-table th { width: 48%; font: 600 12px/1.6 ui-monospace, Menlo, Consolas, monospace; color: var(--ink); white-space: normal; overflow-wrap: anywhere; }
+.api-table td { color: var(--ink-2); }
+.api-table tr:last-child th, .api-table tr:last-child td { border-bottom: 0; }
+.api-table th em { font: 400 11px/1.6 var(--serif); color: var(--ink-3); font-style: normal; margin-left: 6px; }
+
+.code-sample { margin: 0 0 18px; padding: 14px 16px; border-radius: 4px; background: linear-gradient(135deg, #2f2922, #3d332a); color: #e8dfcd; font: 11.5px/1.85 ui-monospace, Menlo, Consolas, monospace; overflow-x: auto; white-space: pre; }
+.code-sample .c-req { color: #e3b96b; }
+.code-sample .c-key { color: #cfa67a; }
+.code-sample .c-str { color: #a8c68f; }
+
+.rate-points { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 18px; }
+
+.sub-h3 { margin: 26px 0 12px; font: 700 15px/1.4 var(--serif); color: var(--ink); padding-left: 10px; border-left: 3px solid var(--gold); }
+
+.node-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 14px; }
+.node-table th, .node-table td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line-soft); vertical-align: top; line-height: 1.7; }
+.node-table thead th { background: #f7f1e3; color: var(--ink); font-weight: 700; white-space: nowrap; font-size: 12px; }
+.node-table td { color: var(--ink-2); }
+.node-table td.addr { font: 11.5px/1.7 ui-monospace, Menlo, Consolas, monospace; color: var(--ink-2); word-break: break-all; }
+.node-table tr:last-child td { border-bottom: 0; }
+.node-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #5f7d52; margin-right: 6px; vertical-align: 1px; }
+.node-dot.warn { background: var(--gold); }
+
+.share-arch { padding: 16px 18px 15px; background: #f7f1e3; border: 1px solid var(--line); }
+.share-cluster { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.share-cluster span { display: block; padding: 11px 8px; background: var(--paper-2); border: 1px solid var(--line); text-align: center; font-size: 11.5px; line-height: 1.6; color: var(--ink-2); }
+.share-link { margin: 9px 0; text-align: center; font-size: 11.5px; color: var(--red); font-family: var(--serif); letter-spacing: .4px; }
+.share-hub { padding: 12px 14px; text-align: center; border-radius: 3px; background: linear-gradient(135deg, #2f2922, #473b2f); }
+.share-hub b { display: block; font: 600 14px/1.5 var(--serif); color: #fffdf7; }
+.share-hub small { font-size: 11px; line-height: 1.6; color: #d6cbb6; }
+
+@media (max-width: 720px) {
+  .open-points { grid-template-columns: 1fr; }
+  .repo-banner { flex-wrap: wrap; }
+  .sync-diagram { flex-direction: column; }
+  .sync-node { flex: none; width: 100%; }
+  .sync-flows { width: 100%; }
+  .sync-flow .ar-h { display: none; }
+  .sync-flow .ar-v { display: inline; }
+  .rate-points { grid-template-columns: 1fr; }
+  .share-cluster { grid-template-columns: 1fr; }
+  .api-table th, .api-table td { padding: 8px 6px; }
+  .api-table th { width: auto; white-space: normal; word-break: break-all; }
+  .node-table thead { display: none; }
+  .node-table tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--line-soft); }
+  .node-table td { display: block; border: 0; padding: 2px 0; }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-seal">谱</span>
+      <span class="brand-text"><strong>华夏总谱</strong><span>各姓氏宗谱 · 公开检索与浏览</span></span>
+    </a>
+    <nav class="site-nav">
+      <a href="index.html">首页</a>
+      <a href="surname.html">姓氏</a>
+      <a href="genealogy.html">谱库</a>
+      <a href="tree.html">世系</a>
+      <a href="search.html">检索</a>
+      <a class="active" href="about.html">关于</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap wrap-narrow">
+  <div class="page-head"><h1>关于华夏总谱</h1></div>
+  <p class="about-lead">把散在纸上的家谱，整理成能一层层往下看、能查到出处的电子谱。</p>
+
+  <section class="card pad about-card">
+    <h2>为什么要做电子谱</h2>
+    <p>传下来的老谱大多是纸本：一张世系表，几行生卒、配氏子女，最多附一篇像赞。它没有照片，没有影像，也听不到老祖宗自己说过什么——谱上那句「字某某、行几」，都是别人替他记下的。</p>
+    <p>新的电子谱应该把这些补上：<strong>照片、影像、自己写的文字、家里人的评价</strong>，都能挂在人名下面，点开就能看。还有一件实在的事：改起来方便。纸谱写错一个字常常要重抄一部，电子版改完重新发布，旧版次还留着，改了什么一目了然。</p>
+  </section>
+
+  <section class="card pad about-card">
+    <h2>这个站能看什么</h2>
+    <ul class="about-list">
+      <li><b>按姓氏</b>进入，看一个姓下收录了哪几部谱。</li>
+      <li><b>按谱书</b>看卷次目录、修谱年代和原谱出处。</li>
+      <li><b>世系图</b>一层层往下展开，层级多了就按分支切换，不会一屏挤满。</li>
+      <li><b>人物页</b>有生平、自传、照片、影像和他人评价，每个人都能点进去看。</li>
+      <li><b>检索</b>按姓名、字、号或籍贯查，结果直接跳到对应人物。</li>
+    </ul>
+  </section>
+
+  <section class="card pad about-card">
+    <h2>谁在维护、谁可以改</h2>
+    <p>修谱从来不是一个人闷头写。沿袭老谱的叫法：一个姓有<b>总协调人</b>（族长、祠董），一部谱有<b>主事人</b>（主修、总修），每个房支有<b>支系维护人</b>（房长、支长），下面还有采录、协修、校阅。本站把这套分工搬到了线上：</p>
+    <table class="role-table">
+      <tr><th>总协调人</th><td>一个姓一位，统筹该姓下几部谱，不管具体条目。</td></tr>
+      <tr><th>主事人</th><td>一部谱一位，定体例、终审全谱、发布新版。</td></tr>
+      <tr><th>支系维护人</th><td>每个房支一位，确认本支人名、生卒和亲属关系。</td></tr>
+      <tr><th>采录 / 协修</th><td>收集材料、撰写条目，提交草稿。</td></tr>
+      <tr><th>校阅</th><td>逐条核对，抓错字和错辈分。</td></tr>
+      <tr><th>系统管理员</th><td>管账号、备份和技术发布，不替主事人做内容判断。</td></tr>
+    </table>
+    <p>核心一条：<strong>能提交不等于能发布</strong>。任何改动都记下谁改的、什么时候改的、改前改后是什么；主事人发布时生成新版本，旧版本保留，随时能回溯。</p>
+  </section>
+
+  <section class="card pad about-card">
+    <h2>隐私怎么算</h2>
+    <p>谱里的数据不能一刀切。在世人物的住址、联系方式、身份号码一律不公开；故去很久的人，姓名、生卒、亲属关系和原谱出处是谱的核心，应当能查。条目分公开、登录后可见、族人可见、仅维护者可见四档，字段再单独过一遍敏感信息。需要授权才能看的内容不会写进静态页面。</p>
+  </section>
+
+  <section class="card pad about-card">
+    <h2>代码公开、私有部署与数据同步</h2>
+    <p>整套程序是公开的，任何一支族人都可以把它取下来，在自己的服务器上搭一个<strong>私有祠堂网站</strong>：本支的资料存在自己手里，谁能看、谁能改，由本族自己定。公开站与私有站之间还可以同步数据，两边互不替代。</p>
+
+    <a class="repo-banner" href="https://github.com/huaxiazongpu" target="_blank" rel="noopener">
+      <span class="repo-seal">源</span>
+      <span class="repo-info"><b>github.com/huaxiazongpu</b><small>华夏总谱 · 源代码仓库（公开）</small></span>
+      <span class="repo-go">查看仓库 ↗</span>
+    </a>
+
+    <div class="open-points">
+      <div class="open-point"><span class="open-num">1</span><h3>代码公开</h3><p>录入端、展示站、构建脚本和数据格式都在仓库里，可以自己审、自己改、自己部署。</p></div>
+      <div class="open-point"><span class="open-num">2</span><h3>私有部署</h3><p>一套站点跑在自家服务器或内网，数据不上传公开站，访问权限也由本族掌握。</p></div>
+      <div class="open-point"><span class="open-num">3</span><h3>数据同步</h3><p>只是<strong>数据备份</strong>：搬的是谱的数据，不是账号、权限和审核流程，两边各自独立。</p></div>
+    </div>
+
+    <div class="sync-box">
+      <h3>数据同步可以往两个方向走</h3>
+      <div class="sync-diagram">
+        <div class="sync-node"><span class="sync-node-mark">私</span><b>私有祠堂网站</b><small>本支自己部署</small></div>
+        <div class="sync-flows">
+          <div class="sync-flow"><span class="ar-h">→</span><span class="ar-v">↓</span><span>在自己的私有祠堂更新之后，把数据同步到 huaxiazongpu</span></div>
+          <div class="sync-flow"><span class="ar-h">←</span><span class="ar-v">↑</span><span>把 huaxiazongpu 上的分支数据克隆到自己的私有祠堂</span></div>
+        </div>
+        <div class="sync-node"><span class="sync-node-mark">公</span><b>huaxiazongpu</b><small>公开的谱库</small></div>
+      </div>
+      <p class="sync-note">同步只做数据层面的备份与搬运：按分支导出、导入，公开站不会因为私有站的改动而自动改写，私有站也不会被公开站覆盖。谁的资料谁维护，同步只是多留一份。</p>
+    </div>
+  </section>
+
+  <section class="card pad about-card">
+    <h2>数据共享：一套接口、几台服务器</h2>
+    <p>谱不该锁在某一个网站上。任何一台共享服务器都提供同一套只读接口，<strong>不用注册、不用申请密钥</strong>，一个 GET 就能取走一个人的条目，或者一支的世系。调用按一个普通速率放行，写个小工具、做个查询页都够用，不是给机构专门开的线。</p>
+
+    <table class="api-table">
+      <tr><th>GET /api/v1/surnames<em>姓氏</em></th><td>姓氏清单，各姓下有几部已发布谱。</td></tr>
+      <tr><th>GET /api/v1/genealogies/{id}<em>谱书</em></th><td>卷次目录、修谱年代、版本号、原谱出处。</td></tr>
+      <tr><th>GET /api/v1/genealogies/{id}/lineage?depth=3<em>世系</em></th><td>一支的世系，默认 3 层、最多 6 层，和展示页的分支视图对应。</td></tr>
+      <tr><th>GET /api/v1/persons/{id}<em>人物</em></th><td>姓名、字、生卒、籍贯、亲属、照片索引、出处卷页。</td></tr>
+      <tr><th>GET /api/v1/search?q=廷芳<em>检索</em></th><td>按姓名、字、号查，返回人物 id 和所属谱书。</td></tr>
+      <tr><th>GET /api/v1/nodes<em>节点清单</em></th><td>现在有哪些共享服务器、各覆盖哪些分支、各自停在哪个版本。</td></tr>
+    </table>
+
+    <div class="code-sample"><span class="c-req">GET</span> https://share.he.huaxiazongpu.net/api/v1/persons/he-2024-p0009
+
+{
+  <span class="c-key">"id"</span>: <span class="c-str">"he-2024-p0009"</span>,
+  <span class="c-key">"name"</span>: <span class="c-str">"何廷芳"</span>,
+  <span class="c-key">"generation"</span>: 14,
+  <span class="c-key">"birth"</span>: 1898, <span class="c-key">"death"</span>: 1971,
+  <span class="c-key">"parents"</span>: [<span class="c-str">"he-2024-p0021"</span>],
+  <span class="c-key">"children"</span>: [<span class="c-str">"he-2024-p0030"</span>, <span class="c-str">"he-2024-p0031"</span>],
+  <span class="c-key">"source"</span>: { <span class="c-key">"volume"</span>: 3, <span class="c-key">"page"</span>: 112 },
+  <span class="c-key">"version"</span>: <span class="c-str">"2026-11-28.3"</span>
+}</div>
+
+    <div class="rate-points">
+      <div class="open-point"><span class="open-num">1</span><h3>普通速率</h3><p>每个 IP 每秒 2 次、每天 5000 次。浏览、写小工具、做检索页都在这个额度里。</p></div>
+      <div class="open-point"><span class="open-num">2</span><h3>超了也不封</h3><p>返回 429 和 <code>Retry-After</code>，按提示退一步再来，不拉黑 IP。</p></div>
+      <div class="open-point"><span class="open-num">3</span><h3>省着取</h3><p>响应带 <code>ETag</code>，带上 <code>If-None-Match</code> 没变就只回 304，不重传内容。</p></div>
+      <div class="open-point"><span class="open-num">4</span><h3>整批走离线包</h3><p>一支、一部谱的数据按分支打包成 JSON 和 CSV 下载，一次给全，不占线上额度。</p></div>
+    </div>
+
+    <h3 class="sub-h3">可以有好几台共享服务器</h3>
+    <p>一支族人自己部署一套，就是一台共享服务器。清单公开在 <code>/api/v1/nodes</code>，取数据的先拉清单，再按覆盖范围挑一台。同一份数据在哪台节点上 id 一样、格式一样，换服务器不用改代码；哪台宕了，换下一台接着取。</p>
+
+    <table class="node-table">
+      <thead><tr><th>节点</th><th>覆盖</th><th>接口地址</th><th>版本</th></tr></thead>
+      <tbody>
+        <tr><td><span class="node-dot"></span>主节点</td><td>全部已发布谱</td><td class="addr">share.huaxiazongpu.net</td><td>2026-12-09</td></tr>
+        <tr><td><span class="node-dot"></span>何氏怀宁</td><td>何氏怀宁各股</td><td class="addr">share.he.huaxiazongpu.net</td><td>2026-12-08</td></tr>
+        <tr><td><span class="node-dot warn"></span>王氏上虞</td><td>王氏上虞支</td><td class="addr">share.wang.huaxiazongpu.net</td><td>2026-12-05</td></tr>
+      </tbody>
+    </table>
+    <p>第三台还停在 12-05，比主节点落后四天。节点各自发布、各自维护，落后是常态，靠同步服务器补齐。</p>
+
+    <h3 class="sub-h3">同步服务器只对版本，不存全量</h3>
+    <p>节点之间不互相直连，都只跟同步服务器打交道：上线时报一次自己的版本，落后就领差异，不搬全量。</p>
+
+    <div class="share-arch">
+      <div class="share-cluster">
+        <span>何氏怀宁节点<br>12-08</span>
+        <span>王氏上虞节点<br>12-05</span>
+        <span>其他支系节点<br>各自维护</span>
+      </div>
+      <div class="share-link">↓ 上报版本 · 领取差异</div>
+      <div class="share-hub"><b>同步服务器</b><small>记录每个节点的版本，只传差异；不搬账号、权限和审核流程</small></div>
+    </div>
+
+    <p style="margin:14px 0 14px">同步搬的只有谱的数据：人物、世系、媒体索引。账号、权限、审核状态不跟着走。一台节点下线，数据还留在别的节点上，不会只剩一份。</p>
+
+    <div class="about-note">接口只出公开档。登录后可见、族人可见、仅维护者可见的条目不在共享范围，在世人的住址、联系方式、身份号码一律不进响应。</div>
+  </section>
+
+  <section class="card pad about-card">
+    <h2>关于这份演示</h2>
+    <p class="about-note">当前站点是演示版：姓氏、谱书、人物、世系、照片和影像全部为虚构，用来展示页面长什么样、数据怎么组织。页面内容从 <code>data/bundle.js</code> 读取，改地址栏参数可以切换人物和谱书，比如 <a href="person.html?id=he-2024-p0009">何廷芳</a>、<a href="surname.html?id=wang">王氏</a>。</p>
+  </section>
+</main>
+<footer class="site-footer">华夏总谱 · 演示页面 · 所有数据均为虚构，仅用于界面展示</footer>
+<script src="assets/data.js"></script>
+</body>
+</html>

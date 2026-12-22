@@ -1,0 +1,1099 @@
+[
+  {
+    "from": "he-2024-p0001",
+    "to": "he-2024-p0002",
+    "type": "father",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0002",
+    "to": "he-2024-p0001",
+    "type": "son",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0001",
+    "to": "he-2024-p0003",
+    "type": "father",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0003",
+    "to": "he-2024-p0001",
+    "type": "son",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0001",
+    "to": "he-2024-p0004",
+    "type": "father",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0004",
+    "to": "he-2024-p0001",
+    "type": "son",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0001",
+    "to": null,
+    "type": "spouse",
+    "target_name": "陈氏",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0002",
+    "to": "he-2024-p0005",
+    "type": "father",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0005",
+    "to": "he-2024-p0002",
+    "type": "son",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0002",
+    "to": "he-2024-p0006",
+    "type": "father",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0006",
+    "to": "he-2024-p0002",
+    "type": "son",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0002",
+    "to": "he-2024-p0007",
+    "type": "father",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0007",
+    "to": "he-2024-p0002",
+    "type": "son",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0002",
+    "to": null,
+    "type": "spouse",
+    "target_name": "张氏",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0005",
+    "to": "he-2024-p0009",
+    "type": "father",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0009",
+    "to": "he-2024-p0005",
+    "type": "son",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0005",
+    "to": "he-2024-p0010",
+    "type": "father",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0010",
+    "to": "he-2024-p0005",
+    "type": "son",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0005",
+    "to": null,
+    "type": "spouse",
+    "target_name": "王氏",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0009",
+    "to": "he-2024-p0017",
+    "type": "father",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0017",
+    "to": "he-2024-p0009",
+    "type": "son",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0009",
+    "to": "he-2024-p0018",
+    "type": "father",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0018",
+    "to": "he-2024-p0009",
+    "type": "son",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0009",
+    "to": null,
+    "type": "spouse",
+    "target_name": "刘氏",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0017",
+    "to": "he-2024-p0033",
+    "type": "father",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0033",
+    "to": "he-2024-p0017",
+    "type": "son",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0017",
+    "to": "he-2024-p0034",
+    "type": "father",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0034",
+    "to": "he-2024-p0017",
+    "type": "son",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0017",
+    "to": null,
+    "type": "spouse",
+    "target_name": "周氏",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0033",
+    "to": null,
+    "type": "spouse",
+    "target_name": "吴氏",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0034",
+    "to": null,
+    "type": "spouse",
+    "target_name": "郑氏",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0018",
+    "to": "he-2024-p0035",
+    "type": "father",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0035",
+    "to": "he-2024-p0018",
+    "type": "son",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0018",
+    "to": null,
+    "type": "spouse",
+    "target_name": "徐氏",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0035",
+    "to": null,
+    "type": "spouse",
+    "target_name": "孙氏",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0010",
+    "to": "he-2024-p0019",
+    "type": "father",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0019",
+    "to": "he-2024-p0010",
+    "type": "son",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0010",
+    "to": null,
+    "type": "spouse",
+    "target_name": "孙氏",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0019",
+    "to": "he-2024-p0036",
+    "type": "father",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0036",
+    "to": "he-2024-p0019",
+    "type": "son",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0019",
+    "to": "he-2024-p0037",
+    "type": "father",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0037",
+    "to": "he-2024-p0019",
+    "type": "son",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0019",
+    "to": null,
+    "type": "spouse",
+    "target_name": "何氏",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0036",
+    "to": null,
+    "type": "spouse",
+    "target_name": "叶氏",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0037",
+    "to": null,
+    "type": "spouse",
+    "target_name": "许氏",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0006",
+    "to": "he-2024-p0011",
+    "type": "father",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0011",
+    "to": "he-2024-p0006",
+    "type": "son",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0006",
+    "to": null,
+    "type": "spouse",
+    "target_name": "赵氏",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0011",
+    "to": "he-2024-p0020",
+    "type": "father",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0020",
+    "to": "he-2024-p0011",
+    "type": "son",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0011",
+    "to": null,
+    "type": "spouse",
+    "target_name": "冯氏",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0020",
+    "to": "he-2024-p0038",
+    "type": "father",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0038",
+    "to": "he-2024-p0020",
+    "type": "son",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0020",
+    "to": null,
+    "type": "spouse",
+    "target_name": "沈氏",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0038",
+    "to": null,
+    "type": "spouse",
+    "target_name": "邵氏",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0007",
+    "to": "he-2024-p0012",
+    "type": "father",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0012",
+    "to": "he-2024-p0007",
+    "type": "son",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0007",
+    "to": "he-2024-p0013",
+    "type": "father",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0013",
+    "to": "he-2024-p0007",
+    "type": "son",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0007",
+    "to": null,
+    "type": "spouse",
+    "target_name": "钱氏",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0012",
+    "to": "he-2024-p0021",
+    "type": "father",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0021",
+    "to": "he-2024-p0012",
+    "type": "son",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0012",
+    "to": null,
+    "type": "spouse",
+    "target_name": "孔氏",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0021",
+    "to": "he-2024-p0039",
+    "type": "father",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0039",
+    "to": "he-2024-p0021",
+    "type": "son",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0021",
+    "to": "he-2024-p0040",
+    "type": "father",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0040",
+    "to": "he-2024-p0021",
+    "type": "son",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0021",
+    "to": null,
+    "type": "spouse",
+    "target_name": "潘氏",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0039",
+    "to": null,
+    "type": "spouse",
+    "target_name": "顾氏",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0040",
+    "to": null,
+    "type": "spouse",
+    "target_name": "陆氏",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0013",
+    "to": "he-2024-p0022",
+    "type": "father",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0022",
+    "to": "he-2024-p0013",
+    "type": "son",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0013",
+    "to": null,
+    "type": "spouse",
+    "target_name": "颜氏",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0022",
+    "to": null,
+    "type": "spouse",
+    "target_name": "金氏",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0003",
+    "to": "he-2024-p0008",
+    "type": "father",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0008",
+    "to": "he-2024-p0003",
+    "type": "son",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0003",
+    "to": null,
+    "type": "spouse",
+    "target_name": "黄氏",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0008",
+    "to": "he-2024-p0014",
+    "type": "father",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0014",
+    "to": "he-2024-p0008",
+    "type": "son",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0008",
+    "to": "he-2024-p0015",
+    "type": "father",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0015",
+    "to": "he-2024-p0008",
+    "type": "son",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0008",
+    "to": null,
+    "type": "spouse",
+    "target_name": "何氏",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0014",
+    "to": "he-2024-p0023",
+    "type": "father",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0023",
+    "to": "he-2024-p0014",
+    "type": "son",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0014",
+    "to": null,
+    "type": "spouse",
+    "target_name": "杜氏",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0023",
+    "to": "he-2024-p0041",
+    "type": "father",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0041",
+    "to": "he-2024-p0023",
+    "type": "son",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0023",
+    "to": null,
+    "type": "spouse",
+    "target_name": "戴氏",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0041",
+    "to": null,
+    "type": "spouse",
+    "target_name": "严氏",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0015",
+    "to": "he-2024-p0024",
+    "type": "father",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0024",
+    "to": "he-2024-p0015",
+    "type": "son",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0015",
+    "to": null,
+    "type": "spouse",
+    "target_name": "魏氏",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0024",
+    "to": null,
+    "type": "spouse",
+    "target_name": "苏氏",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0004",
+    "to": "he-2024-p0016",
+    "type": "father",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0016",
+    "to": "he-2024-p0004",
+    "type": "son",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0004",
+    "to": null,
+    "type": "spouse",
+    "target_name": "林氏",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0016",
+    "to": "he-2024-p0025",
+    "type": "father",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0025",
+    "to": "he-2024-p0016",
+    "type": "son",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0016",
+    "to": null,
+    "type": "spouse",
+    "target_name": "段氏",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0025",
+    "to": "he-2024-p0026",
+    "type": "father",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0026",
+    "to": "he-2024-p0025",
+    "type": "son",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0025",
+    "to": null,
+    "type": "spouse",
+    "target_name": "汤氏",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2024-p0026",
+    "to": null,
+    "type": "spouse",
+    "target_name": "尹氏",
+    "genealogy_id": "he-2024"
+  },
+  {
+    "from": "he-2022-01-p0001",
+    "to": "he-2022-01-p0002",
+    "type": "father",
+    "genealogy_id": "he-2022-01"
+  },
+  {
+    "from": "he-2022-01-p0002",
+    "to": "he-2022-01-p0001",
+    "type": "son",
+    "genealogy_id": "he-2022-01"
+  },
+  {
+    "from": "he-2021-02-p0001",
+    "to": "he-2021-02-p0002",
+    "type": "father",
+    "genealogy_id": "he-2021-02"
+  },
+  {
+    "from": "he-2021-02-p0002",
+    "to": "he-2021-02-p0001",
+    "type": "son",
+    "genealogy_id": "he-2021-02"
+  },
+  {
+    "from": "he-2020-03-p0001",
+    "to": "he-2020-03-p0002",
+    "type": "father",
+    "genealogy_id": "he-2020-03"
+  },
+  {
+    "from": "he-2020-03-p0002",
+    "to": "he-2020-03-p0001",
+    "type": "son",
+    "genealogy_id": "he-2020-03"
+  },
+  {
+    "from": "he-2023-04-p0001",
+    "to": "he-2023-04-p0002",
+    "type": "father",
+    "genealogy_id": "he-2023-04"
+  },
+  {
+    "from": "he-2023-04-p0002",
+    "to": "he-2023-04-p0001",
+    "type": "son",
+    "genealogy_id": "he-2023-04"
+  },
+  {
+    "from": "he-2022-05-p0001",
+    "to": "he-2022-05-p0002",
+    "type": "father",
+    "genealogy_id": "he-2022-05"
+  },
+  {
+    "from": "he-2022-05-p0002",
+    "to": "he-2022-05-p0001",
+    "type": "son",
+    "genealogy_id": "he-2022-05"
+  },
+  {
+    "from": "wang-2024-p0001",
+    "to": "wang-2024-p0002",
+    "type": "father",
+    "genealogy_id": "wang-2024"
+  },
+  {
+    "from": "wang-2024-p0002",
+    "to": "wang-2024-p0001",
+    "type": "son",
+    "genealogy_id": "wang-2024"
+  },
+  {
+    "from": "wang-2022-01-p0001",
+    "to": "wang-2022-01-p0002",
+    "type": "father",
+    "genealogy_id": "wang-2022-01"
+  },
+  {
+    "from": "wang-2022-01-p0002",
+    "to": "wang-2022-01-p0001",
+    "type": "son",
+    "genealogy_id": "wang-2022-01"
+  },
+  {
+    "from": "wang-2021-02-p0001",
+    "to": "wang-2021-02-p0002",
+    "type": "father",
+    "genealogy_id": "wang-2021-02"
+  },
+  {
+    "from": "wang-2021-02-p0002",
+    "to": "wang-2021-02-p0001",
+    "type": "son",
+    "genealogy_id": "wang-2021-02"
+  },
+  {
+    "from": "wang-2020-03-p0001",
+    "to": "wang-2020-03-p0002",
+    "type": "father",
+    "genealogy_id": "wang-2020-03"
+  },
+  {
+    "from": "wang-2020-03-p0002",
+    "to": "wang-2020-03-p0001",
+    "type": "son",
+    "genealogy_id": "wang-2020-03"
+  },
+  {
+    "from": "wang-2023-04-p0001",
+    "to": "wang-2023-04-p0002",
+    "type": "father",
+    "genealogy_id": "wang-2023-04"
+  },
+  {
+    "from": "wang-2023-04-p0002",
+    "to": "wang-2023-04-p0001",
+    "type": "son",
+    "genealogy_id": "wang-2023-04"
+  },
+  {
+    "from": "zhang-2024-p0001",
+    "to": "zhang-2024-p0002",
+    "type": "father",
+    "genealogy_id": "zhang-2024"
+  },
+  {
+    "from": "zhang-2024-p0002",
+    "to": "zhang-2024-p0001",
+    "type": "son",
+    "genealogy_id": "zhang-2024"
+  },
+  {
+    "from": "zhang-2022-01-p0001",
+    "to": "zhang-2022-01-p0002",
+    "type": "father",
+    "genealogy_id": "zhang-2022-01"
+  },
+  {
+    "from": "zhang-2022-01-p0002",
+    "to": "zhang-2022-01-p0001",
+    "type": "son",
+    "genealogy_id": "zhang-2022-01"
+  },
+  {
+    "from": "zhang-2021-02-p0001",
+    "to": "zhang-2021-02-p0002",
+    "type": "father",
+    "genealogy_id": "zhang-2021-02"
+  },
+  {
+    "from": "zhang-2021-02-p0002",
+    "to": "zhang-2021-02-p0001",
+    "type": "son",
+    "genealogy_id": "zhang-2021-02"
+  },
+  {
+    "from": "zhang-2020-03-p0001",
+    "to": "zhang-2020-03-p0002",
+    "type": "father",
+    "genealogy_id": "zhang-2020-03"
+  },
+  {
+    "from": "zhang-2020-03-p0002",
+    "to": "zhang-2020-03-p0001",
+    "type": "son",
+    "genealogy_id": "zhang-2020-03"
+  },
+  {
+    "from": "zhang-2023-04-p0001",
+    "to": "zhang-2023-04-p0002",
+    "type": "father",
+    "genealogy_id": "zhang-2023-04"
+  },
+  {
+    "from": "zhang-2023-04-p0002",
+    "to": "zhang-2023-04-p0001",
+    "type": "son",
+    "genealogy_id": "zhang-2023-04"
+  },
+  {
+    "from": "liu-2024-p0001",
+    "to": "liu-2024-p0002",
+    "type": "father",
+    "genealogy_id": "liu-2024"
+  },
+  {
+    "from": "liu-2024-p0002",
+    "to": "liu-2024-p0001",
+    "type": "son",
+    "genealogy_id": "liu-2024"
+  },
+  {
+    "from": "liu-2022-01-p0001",
+    "to": "liu-2022-01-p0002",
+    "type": "father",
+    "genealogy_id": "liu-2022-01"
+  },
+  {
+    "from": "liu-2022-01-p0002",
+    "to": "liu-2022-01-p0001",
+    "type": "son",
+    "genealogy_id": "liu-2022-01"
+  },
+  {
+    "from": "liu-2021-02-p0001",
+    "to": "liu-2021-02-p0002",
+    "type": "father",
+    "genealogy_id": "liu-2021-02"
+  },
+  {
+    "from": "liu-2021-02-p0002",
+    "to": "liu-2021-02-p0001",
+    "type": "son",
+    "genealogy_id": "liu-2021-02"
+  },
+  {
+    "from": "liu-2020-03-p0001",
+    "to": "liu-2020-03-p0002",
+    "type": "father",
+    "genealogy_id": "liu-2020-03"
+  },
+  {
+    "from": "liu-2020-03-p0002",
+    "to": "liu-2020-03-p0001",
+    "type": "son",
+    "genealogy_id": "liu-2020-03"
+  },
+  {
+    "from": "chen-2024-p0001",
+    "to": "chen-2024-p0002",
+    "type": "father",
+    "genealogy_id": "chen-2024"
+  },
+  {
+    "from": "chen-2024-p0002",
+    "to": "chen-2024-p0001",
+    "type": "son",
+    "genealogy_id": "chen-2024"
+  },
+  {
+    "from": "chen-2022-01-p0001",
+    "to": "chen-2022-01-p0002",
+    "type": "father",
+    "genealogy_id": "chen-2022-01"
+  },
+  {
+    "from": "chen-2022-01-p0002",
+    "to": "chen-2022-01-p0001",
+    "type": "son",
+    "genealogy_id": "chen-2022-01"
+  },
+  {
+    "from": "chen-2021-02-p0001",
+    "to": "chen-2021-02-p0002",
+    "type": "father",
+    "genealogy_id": "chen-2021-02"
+  },
+  {
+    "from": "chen-2021-02-p0002",
+    "to": "chen-2021-02-p0001",
+    "type": "son",
+    "genealogy_id": "chen-2021-02"
+  },
+  {
+    "from": "chen-2020-03-p0001",
+    "to": "chen-2020-03-p0002",
+    "type": "father",
+    "genealogy_id": "chen-2020-03"
+  },
+  {
+    "from": "chen-2020-03-p0002",
+    "to": "chen-2020-03-p0001",
+    "type": "son",
+    "genealogy_id": "chen-2020-03"
+  },
+  {
+    "from": "yang-2024-p0001",
+    "to": "yang-2024-p0002",
+    "type": "father",
+    "genealogy_id": "yang-2024"
+  },
+  {
+    "from": "yang-2024-p0002",
+    "to": "yang-2024-p0001",
+    "type": "son",
+    "genealogy_id": "yang-2024"
+  },
+  {
+    "from": "yang-2022-01-p0001",
+    "to": "yang-2022-01-p0002",
+    "type": "father",
+    "genealogy_id": "yang-2022-01"
+  },
+  {
+    "from": "yang-2022-01-p0002",
+    "to": "yang-2022-01-p0001",
+    "type": "son",
+    "genealogy_id": "yang-2022-01"
+  },
+  {
+    "from": "yang-2021-02-p0001",
+    "to": "yang-2021-02-p0002",
+    "type": "father",
+    "genealogy_id": "yang-2021-02"
+  },
+  {
+    "from": "yang-2021-02-p0002",
+    "to": "yang-2021-02-p0001",
+    "type": "son",
+    "genealogy_id": "yang-2021-02"
+  },
+  {
+    "from": "zhao-2024-p0001",
+    "to": "zhao-2024-p0002",
+    "type": "father",
+    "genealogy_id": "zhao-2024"
+  },
+  {
+    "from": "zhao-2024-p0002",
+    "to": "zhao-2024-p0001",
+    "type": "son",
+    "genealogy_id": "zhao-2024"
+  },
+  {
+    "from": "zhao-2022-01-p0001",
+    "to": "zhao-2022-01-p0002",
+    "type": "father",
+    "genealogy_id": "zhao-2022-01"
+  },
+  {
+    "from": "zhao-2022-01-p0002",
+    "to": "zhao-2022-01-p0001",
+    "type": "son",
+    "genealogy_id": "zhao-2022-01"
+  },
+  {
+    "from": "zhao-2021-02-p0001",
+    "to": "zhao-2021-02-p0002",
+    "type": "father",
+    "genealogy_id": "zhao-2021-02"
+  },
+  {
+    "from": "zhao-2021-02-p0002",
+    "to": "zhao-2021-02-p0001",
+    "type": "son",
+    "genealogy_id": "zhao-2021-02"
+  },
+  {
+    "from": "huang-2024-p0001",
+    "to": "huang-2024-p0002",
+    "type": "father",
+    "genealogy_id": "huang-2024"
+  },
+  {
+    "from": "huang-2024-p0002",
+    "to": "huang-2024-p0001",
+    "type": "son",
+    "genealogy_id": "huang-2024"
+  },
+  {
+    "from": "huang-2022-01-p0001",
+    "to": "huang-2022-01-p0002",
+    "type": "father",
+    "genealogy_id": "huang-2022-01"
+  },
+  {
+    "from": "huang-2022-01-p0002",
+    "to": "huang-2022-01-p0001",
+    "type": "son",
+    "genealogy_id": "huang-2022-01"
+  },
+  {
+    "from": "huang-2021-02-p0001",
+    "to": "huang-2021-02-p0002",
+    "type": "father",
+    "genealogy_id": "huang-2021-02"
+  },
+  {
+    "from": "huang-2021-02-p0002",
+    "to": "huang-2021-02-p0001",
+    "type": "son",
+    "genealogy_id": "huang-2021-02"
+  },
+  {
+    "from": "zhou-2024-p0001",
+    "to": "zhou-2024-p0002",
+    "type": "father",
+    "genealogy_id": "zhou-2024"
+  },
+  {
+    "from": "zhou-2024-p0002",
+    "to": "zhou-2024-p0001",
+    "type": "son",
+    "genealogy_id": "zhou-2024"
+  },
+  {
+    "from": "zhou-2022-01-p0001",
+    "to": "zhou-2022-01-p0002",
+    "type": "father",
+    "genealogy_id": "zhou-2022-01"
+  },
+  {
+    "from": "zhou-2022-01-p0002",
+    "to": "zhou-2022-01-p0001",
+    "type": "son",
+    "genealogy_id": "zhou-2022-01"
+  },
+  {
+    "from": "wu-2024-p0001",
+    "to": "wu-2024-p0002",
+    "type": "father",
+    "genealogy_id": "wu-2024"
+  },
+  {
+    "from": "wu-2024-p0002",
+    "to": "wu-2024-p0001",
+    "type": "son",
+    "genealogy_id": "wu-2024"
+  },
+  {
+    "from": "xu-2024-p0001",
+    "to": "xu-2024-p0002",
+    "type": "father",
+    "genealogy_id": "xu-2024"
+  },
+  {
+    "from": "xu-2024-p0002",
+    "to": "xu-2024-p0001",
+    "type": "son",
+    "genealogy_id": "xu-2024"
+  },
+  {
+    "from": "sun-2024-p0001",
+    "to": "sun-2024-p0002",
+    "type": "father",
+    "genealogy_id": "sun-2024"
+  },
+  {
+    "from": "sun-2024-p0002",
+    "to": "sun-2024-p0001",
+    "type": "son",
+    "genealogy_id": "sun-2024"
+  }
+]

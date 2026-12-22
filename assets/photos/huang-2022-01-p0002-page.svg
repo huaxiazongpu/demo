@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <rect width="400" height="500" fill="#f6f1e6"/>
+  <rect x="8" y="8" width="384" height="484" fill="#3f5a63" fill-opacity="0.10" stroke="#3f5a63" stroke-width="2"/>
+  <line x1="50" y1="30" x2="50" y2="470" stroke="#3f5a63" stroke-opacity="0.18"/><line x1="96" y1="30" x2="96" y2="470" stroke="#3f5a63" stroke-opacity="0.18"/><line x1="142" y1="30" x2="142" y2="470" stroke="#3f5a63" stroke-opacity="0.18"/><line x1="188" y1="30" x2="188" y2="470" stroke="#3f5a63" stroke-opacity="0.18"/><line x1="234" y1="30" x2="234" y2="470" stroke="#3f5a63" stroke-opacity="0.18"/><line x1="280" y1="30" x2="280" y2="470" stroke="#3f5a63" stroke-opacity="0.18"/><line x1="326" y1="30" x2="326" y2="470" stroke="#3f5a63" stroke-opacity="0.18"/><line x1="372" y1="30" x2="372" y2="470" stroke="#3f5a63" stroke-opacity="0.18"/>
+  <rect x="22" y="22" width="76" height="28" fill="#3f5a63"/>
+  <text x="60" y="42" text-anchor="middle" font-size="14" font-family="sans-serif" fill="#fffdf7">谱页</text>
+  <circle cx="368" cy="36" r="14" fill="#3f5a63"/>
+  <text x="368" y="41" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#fffdf7">男</text>
+  <text x="200" y="290" text-anchor="middle" font-size="72" font-family="serif" fill="#3f5a63" fill-opacity="0.88">黄</text>
+  
+  <text x="200" y="466" text-anchor="middle" font-size="15" font-family="sans-serif" fill="#3f5a63">黄云亭 · 谱页示意</text>
+  <text x="200" y="486" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#3f5a63" fill-opacity="0.7">模板图 · 黛青</text>
+</svg>

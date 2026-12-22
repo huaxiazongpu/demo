@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>华夏总谱 · 各姓氏宗谱公开检索</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style-old.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-seal">谱</span>
+      <span class="brand-text"><strong>华夏总谱</strong><span>各姓氏宗谱 · 公开检索与浏览</span></span>
+    </a>
+    <nav class="site-nav">
+      <a class="active" href="index.html">首页</a>
+      <a href="surname.html">姓氏</a>
+      <a href="genealogy.html">谱库</a>
+      <a href="tree.html">世系</a>
+      <a href="search.html">检索</a>
+      <a href="about.html">关于</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="demo-note">这是演示页面：谱书、人物、世系全部为虚构数据，页面内容从 <code>data/bundle.js</code> 读取。</div>
+
+  <section class="hero">
+    <h1>华夏总谱</h1>
+    <p>按姓氏汇集民间宗谱，把纸上的世系整理成可以一层层往下看、能查到出处的公开资料。这里展示的是已经整理发布的部分。</p>
+    <form class="hero-search" action="search.html" method="get">
+      <input type="text" name="q" placeholder="输入姓名、字、号或籍贯，例如：何廷芳">
+      <button class="btn" type="submit">查谱</button>
+    </form>
+  </section>
+
+  <section class="stats" id="stats"></section>
+
+  <section class="card pad" style="margin-bottom:24px">
+    <h2 class="section-title">按姓氏浏览</h2>
+    <div class="surname-grid" id="surnameGrid"></div>
+  </section>
+
+  <section class="card pad layout-section">
+    <h2 class="section-title">世系版式：挑一种看</h2>
+    <div class="layout-grid">
+      <a class="layout-card" href="su.html">
+        <div class="layout-thumb">
+          <svg width="150" height="84" viewBox="0 0 150 84" aria-hidden="true">
+            <rect x="3" y="3" width="144" height="78" fill="#fdf9ee" stroke="#6b6050" stroke-width="1.2"/>
+            <rect x="7" y="7" width="136" height="70" fill="none" stroke="#6b6050" stroke-width="0.5"/>
+            <g stroke="#e8c9c9" stroke-width="0.8" stroke-dasharray="3 2">
+              <path d="M13 31H120M13 63H120"/>
+            </g>
+            <g fill="none" stroke="#b04a3a" stroke-width="0.9">
+              <path d="M111 27V37M43 37H111M89 37V43M66 37V43M43 37V43"/>
+            </g>
+            <g fill="#3b2e1a">
+              <rect x="109" y="12" width="5" height="6"/><rect x="109" y="19" width="5" height="6"/>
+              <rect x="87" y="44" width="5" height="6"/><rect x="87" y="51" width="5" height="6"/>
+              <rect x="64" y="44" width="5" height="6"/><rect x="64" y="51" width="5" height="6"/>
+              <rect x="41" y="44" width="5" height="6"/><rect x="41" y="51" width="5" height="6"/>
+            </g>
+            <g fill="#8b6b3f">
+              <rect x="103" y="13" width="2" height="11"/>
+              <rect x="81" y="45" width="2" height="11"/><rect x="58" y="45" width="2" height="11"/><rect x="35" y="45" width="2" height="11"/>
+            </g>
+            <g fill="#26231f">
+              <rect x="124" y="11" width="13" height="28" rx="2"/><rect x="124" y="43" width="13" height="28" rx="2"/>
+            </g>
+            <g fill="#fffdf7" font-size="7" font-family="serif" text-anchor="middle">
+              <text x="130.5" y="22">一</text><text x="130.5" y="30">世</text>
+              <text x="130.5" y="54">二</text><text x="130.5" y="62">世</text>
+            </g>
+          </svg>
+        </div>
+        <h3>苏式垂珠图</h3>
+        <p>照老谱单页排印：双线版框、竖排人名、淡红垂珠线和右侧世次牌，名旁小字记事，放不下自动加页。</p>
+        <span class="layout-tag">老式 · 垂珠体</span>
+      </a>
+      <a class="layout-card" href="tree.html">
+        <div class="layout-thumb">
+          <svg width="150" height="84" viewBox="0 0 150 84" aria-hidden="true">
+            <g fill="none" stroke="#b9ad98" stroke-width="1">
+              <path d="M18 21V50M18 34H30M18 50H30M36 41V70M36 70H48"/>
+            </g>
+            <g fill="#fff" stroke="#c9bda6" stroke-width="0.9">
+              <rect x="8" y="8" width="68" height="13" rx="2"/>
+              <rect x="30" y="28" width="64" height="13" rx="2"/>
+              <rect x="30" y="44" width="64" height="13" rx="2"/>
+              <rect x="48" y="64" width="62" height="13" rx="2"/>
+            </g>
+            <g fill="#9c3b2c">
+              <rect x="11" y="11" width="11" height="7" rx="1"/>
+              <rect x="33" y="31" width="11" height="7" rx="1"/>
+              <rect x="33" y="47" width="11" height="7" rx="1"/>
+              <rect x="51" y="67" width="11" height="7" rx="1"/>
+            </g>
+            <g fill="#3b2e1a">
+              <rect x="26" y="13" width="22" height="2.5"/>
+              <rect x="48" y="33" width="22" height="2.5"/>
+              <rect x="48" y="49" width="22" height="2.5"/>
+              <rect x="66" y="69" width="22" height="2.5"/>
+            </g>
+            <g fill="#b8aa92">
+              <rect x="26" y="17" width="34" height="1.5"/>
+              <rect x="48" y="37" width="34" height="1.5"/>
+              <rect x="48" y="53" width="34" height="1.5"/>
+              <rect x="66" y="73" width="34" height="1.5"/>
+            </g>
+          </svg>
+        </div>
+        <h3>横排世系树</h3>
+        <p>父子直线下垂，点击展开折叠，适合在屏幕上逐层翻看。</p>
+        <span class="layout-tag">原有版式</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="card pad">
+    <h2 class="section-title">最近发布</h2>
+    <div id="recentBooks"></div>
+  </section>
+
+  <section class="card pad" style="margin-top:24px">
+    <h2 class="section-title">有照片的人物</h2>
+    <div class="people-grid" id="peopleGrid"></div>
+  </section>
+
+  <section class="why-section" style="margin-top:24px">
+    <h2 class="section-title">为什么要做电子谱</h2>
+    <div class="why-grid">
+      <div class="why-item" data-n="1"><span class="why-num">1</span><div class="why-body"><h3>老谱留不下影像</h3><p>纸谱只记世系、生卒、配氏子女，照片和声音都没处放。</p></div></div>
+      <div class="why-item" data-n="2"><span class="why-num">2</span><div class="why-body"><h3>把人写活</h3><p>照片、影像、自己写的文字、家里人的评价，都挂在人名下面，点开就能看。</p></div></div>
+      <div class="why-item" data-n="3"><span class="why-num">3</span><div class="why-body"><h3>改起来方便</h3><p>纸谱写错一个字常常要重抄一部，电子版改完重新发布，旧版次还留着。</p></div></div>
+      <div class="why-item" data-n="4"><span class="why-num">4</span><div class="why-body"><h3>谁维护有记录</h3><p>每部谱有主事人，各房有维护人，谁补的、谁审的、谁发布的，都有记载。</p></div></div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">华夏总谱 · 演示页面 · 所有数据均为虚构，仅用于界面展示</footer>
+
+<script src="data/bundle.js"></script>
+<script src="assets/data.js"></script>
+<script>
+(function () {
+  'use strict';
+  var DB = window.DemoDB;
+  var esc = function (s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  };
+  var surnames = DB.all('surnames');
+  var books = DB.all('genealogies');
+  var persons = DB.all('persons');
+
+  document.getElementById('stats').innerHTML =
+    '<div class="card stat"><b>' + surnames.length + '</b><span>已收录姓氏</span></div>' +
+    '<div class="card stat"><b>' + books.length + '</b><span>已发布谱书</span></div>' +
+    '<div class="card stat"><b>' + persons.length + '</b><span>演示人物条目</span></div>' +
+    '<div class="card stat"><b>2026-12-10</b><span>最近更新</span></div>';
+
+  document.getElementById('surnameGrid').innerHTML = surnames.map(function (s) {
+    return '<a class="card surname-card" href="surname.html?id=' + encodeURIComponent(s.id) +
+      '"><span class="big">' + esc(s.name) + '</span><small>' + s.book_count + ' 部谱</small></a>';
+  }).join('');
+
+  var featured = ['he-2024', 'wang-2024', 'zhang-2021-02']
+    .map(function (id) { return DB.genealogy(id); })
+    .filter(Boolean);
+  if (featured.length < 3) {
+    books.forEach(function (g) { if (featured.length < 3 && featured.indexOf(g) === -1) featured.push(g); });
+  }
+  document.getElementById('recentBooks').innerHTML = featured.map(function (g, i) {
+    var s = DB.surname(g.surname_id);
+    var label = DB.bookLabel(g);
+    return '<div class="book-item"><div class="book-cover"><span class="bc-name">' + esc(label.name) +
+      '</span><span class="bc-sub">' + esc(label.sub) + '</span></div>' +
+      '<div class="book-main"><h3><a href="genealogy.html?id=' + encodeURIComponent(g.id) + '">' + esc(g.name) + '</a></h3>' +
+      '<p>' + esc(g.era || '') + ' · ' + esc(g.place || '') + ' · 含卷次目录与来源标注。</p>' +
+      '<div class="book-meta"><span>' + esc(s ? s.name + '氏' : '') + '</span><span>' + esc(g.version || '') + '</span>' +
+      '<span>' + DB.byGenealogy(g.id).length + ' 条人物</span>' +
+      (i === 0 ? '<span class="tag tag-red">最近更新</span>' : '') + '</div></div></div>';
+  }).join('');
+
+  var photoPeople = DB.all('media').filter(function (m) {
+    return m.type === 'portrait' && /\.(png|jpe?g)$/i.test(m.src);
+  }).map(function (m) {
+    return { p: DB.person(m.person_id), photo: m.src };
+  }).filter(function (x) { return !!x.p; });
+
+  document.getElementById('peopleGrid').innerHTML = photoPeople.length ? photoPeople.map(function (x) {
+    var p = x.p;
+    var g = DB.genealogy(p.genealogy_id);
+    var hasVideo = DB.media(p.id).some(function (m) { return m.type === 'video' && /\.mp4$/i.test(m.src); });
+    return '<a class="person-tile" href="person.html?id=' + encodeURIComponent(p.id) + '">' +
+      '<img class="person-tile-photo" src="' + esc(x.photo) + '" alt="' + esc(p.name) + '">' +
+      '<div class="person-tile-body"><h3>' + esc(p.name) + '</h3>' +
+      '<p>' + esc([p.gender === 'female' ? '女' : '男', DB.years(p), g ? g.name : ''].filter(Boolean).join(' · ')) + '</p>' +
+      '<span class="tag' + (hasVideo ? ' tag-red' : '') + '">' + (hasVideo ? '有照片 · 有影像' : '有照片') + '</span>' +
+      '</div></a>';
+  }).join('') : '<p class="muted">暂无带照片的人物条目。</p>';
+})();
+</script>
+</body>
+</html>

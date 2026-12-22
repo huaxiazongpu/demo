@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>怀宁何氏族谱·何家渡股 · 苏式垂珠世系图 · 华夏总谱</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style-old.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-seal">谱</span>
+      <span class="brand-text"><strong>华夏总谱</strong><span>各姓氏宗谱 · 公开检索与浏览</span></span>
+    </a>
+    <nav class="site-nav">
+      <a href="index.html">首页</a>
+      <a href="surname.html">姓氏</a>
+      <a href="genealogy.html">谱库</a>
+      <a class="active" href="tree.html">世系</a>
+      <a href="search.html">检索</a>
+      <a href="about.html">关于</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="crumb"><a href="index.html">首页</a><span class="sep">›</span><a href="surname.html?id=he">何氏</a><span class="sep">›</span><a href="genealogy.html?id=he-2024">怀宁何氏族谱·何家渡股</a><span class="sep">›</span>苏式垂珠图</div>
+  <div class="demo-note">演示数据：人物姓名、年代与世系关系均为虚构。本页照老谱单页排印：每页三世，重叠一世承接，双线版框、名旁小字。</div>
+
+  <div class="style-switch" aria-label="世系版式">
+    <a class="on" href="su.html">苏式垂珠图</a>
+    <a href="tree.html">横排世系树</a>
+  </div>
+
+  <div class="page-head">
+    <h1>怀宁何氏族谱·何家渡股 · 苏式垂珠图</h1>
+    <p>仿老谱单页：自右向左为长幼次第，父子淡红线相承；人名竖排，名下小注字、行第、生卒、配氏与子嗣，点人名可看详情。谱页一张张往下排，不用翻页。</p>
+  </div>
+
+  <div class="old-toolbar">
+    <label for="suRoot">起祖</label>
+    <select id="suRoot"></select>
+    <label for="suDepth">显示至</label>
+    <select id="suDepth">
+      <option value="3">三世</option>
+      <option value="4">四世</option>
+      <option value="5">五世</option>
+      <option value="6" selected>六世</option>
+    </select>
+    <span class="old-toolbar-note">每页三世 · 重叠一世承接 · 名旁圆角小注</span>
+  </div>
+
+  <div class="sheet-scroll">
+    <div class="su-sheet">
+      <div class="su-frame" id="suChart"></div>
+      <div class="su-foot" id="suFoot"></div>
+    </div>
+  </div>
+
+  <p class="small muted" style="margin-top:14px">苏式又称垂珠体，苏洵《苏氏族谱》创其法；老谱只详近世，远祖宁缺勿滥。本站为演示完整世系，仍按录入数据逐代展开。</p>
+</main>
+<footer class="site-footer">华夏总谱 · 演示页面 · 所有数据均为虚构，仅用于界面展示</footer>
+
+<script src="data/bundle.js"></script>
+<script src="assets/data.js"></script>
+<script>
+(function () {
+  'use strict';
+  var DB = window.DemoDB;
+  var esc = function (s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  };
+  var cn = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+  var RIGHT_PAD = 60, LEFT_PAD = 64, SLOT_W = 82, ROW = 190, TOP = 132, NAME = 19;
+  var MAX_SLOTS = 8, PAGE_SPAN = 3, OVERLAP = 1;
+
+  var roots = [];
+  (function collect(list, depth) {
+    list.forEach(function (n) {
+      roots.push({ id: n.id, label: (cn[depth + 1] || depth + 1) + '世　' + n.name });
+      if (depth < 1 && n.children && n.children.length) collect(n.children, depth + 1);
+    });
+  }(DB.lineage(), 0));
+
+  var firstBranch = DB.lineage()[0] && DB.lineage()[0].children && DB.lineage()[0].children[0];
+  var defaultRoot = firstBranch ? firstBranch.id : '';
+  var rootSel = document.getElementById('suRoot');
+  rootSel.innerHTML = '<option value="">全谱（始祖一支）</option>' + roots.map(function (r) {
+    return '<option value="' + esc(r.id) + '"' + (r.id === defaultRoot ? ' selected' : '') + '>' + esc(r.label) + '</option>';
+  }).join('');
+  rootSel.value = defaultRoot;
+
+  function findRoot(id) {
+    if (!id) return DB.lineage()[0] || null;
+    var found = null;
+    (function walk(list) {
+      list.forEach(function (n) {
+        if (n.id === id) found = n;
+        if (n.children) walk(n.children);
+      });
+    }(DB.lineage()));
+    return found;
+  }
+
+  function generationOf(id) {
+    var gen = 1;
+    (function walk(list, d) {
+      list.forEach(function (n) {
+        if (n.id === id) gen = d;
+        if (n.children) walk(n.children, d + 1);
+      });
+    }(DB.lineage(), 1));
+    return gen;
+  }
+
+  function vtext(x, y, text, size, cls, href, spacing, anchor) {
+    var step = size + (spacing || 0);
+    var ta = anchor ? ' text-anchor="' + anchor + '"' : '';
+    var inner = String(text).split('').map(function (ch, i) {
+      return '<tspan x="' + x + '" y="' + (y + i * step) + '"' + ta + '>' + esc(ch) + '</tspan>';
+    }).join('');
+    var body = '<text class="' + cls + '">' + inner + '</text>';
+    return href ? '<a href="' + href + '">' + body + '</a>' : body;
+  }
+
+  function htext(x, y, text, cls, anchor, size) {
+    return '<text x="' + x + '" y="' + y + '" text-anchor="' + (anchor || 'middle') + '" class="' + cls + '"' +
+      (size ? ' style="font-size:' + size + 'px"' : '') + '>' + esc(text) + '</text>';
+  }
+
+  function nameHeight(n) { return n.name.length * (NAME + 4) + 6; }
+
+  function renderPage(pg, index, count, nodes, rootGen, sheetW) {
+    var pageNodes = nodes.filter(function (it) { return it.d >= pg.s && it.d <= pg.e; });
+    var levels = pg.e - pg.s + 1;
+    var sheetH = TOP + levels * ROW + 58;
+
+    function kidsOf(it) {
+      return pageNodes.filter(function (x) { return x.parent === it && x.d === it.d + 1; });
+    }
+
+    // 按树结构分配横向槽位：老谱右起——长房在最右，诸子依次向左；父与长子（最右子）同位，不做居中对称
+    var pos = 0;
+    function assign(it) {
+      var kids = kidsOf(it);
+      if (it.d === pg.e || !kids.length) {
+        it._slot = pos++;
+      } else {
+        kids.forEach(function (k) { assign(k); });
+        it._slot = Math.min.apply(null, kids.map(function (k) { return k._slot; }));
+      }
+    }
+    nodes.filter(function (it) { return it.d === pg.s; }).forEach(assign);
+
+    // slot 0 落在最右，slot 越大越靠左
+    function xOf(it) { return sheetW - RIGHT_PAD - (it._slot + 0.5) * SLOT_W; }
+    function yOf(it) { return TOP + (it.d - pg.s) * ROW; }
+
+    var genFrom = cn[rootGen + pg.s] || rootGen + pg.s;
+    var genTo = cn[rootGen + pg.e] || rootGen + pg.e;
+    var out = ['<svg class="su-page-svg" viewBox="0 0 ' + sheetW + ' ' + sheetH + '" width="' + sheetW + '" height="' + sheetH +
+      '" role="img" aria-label="苏式垂珠世系图 第' + index + '页">'];
+
+    // 纸面与双线版框
+    out.push('<rect x="0" y="0" width="' + sheetW + '" height="' + sheetH + '" fill="#fdf9ee"/>');
+    out.push('<rect x="9" y="9" width="' + (sheetW - 18) + '" height="' + (sheetH - 18) + '" fill="none" stroke="#6b6050" stroke-width="2"/>');
+    out.push('<rect x="15" y="15" width="' + (sheetW - 30) + '" height="' + (sheetH - 30) + '" fill="none" stroke="#6b6050" stroke-width="0.8"/>');
+
+    // 页眉
+    out.push(htext(sheetW / 2, 38, '怀宁何氏族谱·何家渡股　第' + index + '页', 'su-head', 'middle', 13));
+    out.push('<path d="M34 48 H' + (sheetW - 34) + '" stroke="#d9cdb6" stroke-width="0.8"/>');
+
+    // 世代横格
+    for (var g = 0; g < levels; g++) {
+      var gy = TOP + g * ROW - 26;
+      out.push('<path class="su-rule" d="M34 ' + gy + ' H' + (sheetW - 34) + '"/>');
+    }
+
+    // 父子线：竖线从父名底落下，横杠拉到两代行距的中间，再逐子垂到名顶
+    pageNodes.forEach(function (it) {
+      var kids = kidsOf(it);
+      if (!kids.length || it.d >= pg.e) return;
+      var x0 = xOf(it), y0 = yOf(it) + nameHeight(it.n) + 24;
+      var bus = y0 + Math.max(20, (ROW - nameHeight(it.n) - 52) / 2);
+      var xs = kids.map(xOf);
+      var lo = Math.min.apply(null, xs), hi = Math.max.apply(null, xs);
+      out.push('<path class="su-line" d="M' + x0 + ' ' + y0 + ' V' + bus + '"/>');
+      if (kids.length > 1) out.push('<path class="su-line su-bus" d="M' + lo + ' ' + bus + ' H' + hi + '"/>');
+      kids.forEach(function (k) {
+        out.push('<path class="su-line" d="M' + xOf(k) + ' ' + bus + ' V' + (yOf(k) - 14) + '"/>');
+      });
+    });
+
+    // 世次牌（黑底白字圆角，置于最右版边但离边框留白，与名字分开）
+    for (var g2 = 0; g2 < levels; g2++) {
+      var label = (cn[rootGen + pg.s + g2] || rootGen + pg.s + g2) + '世';
+      var ly = TOP + g2 * ROW + 14;
+      out.push('<rect class="su-gen-box" x="' + (sheetW - 64) + '" y="' + ly + '" width="32" height="96" rx="7"/>');
+      out.push(vtext(sheetW - 48, ly + 47, label, 16, 'su-gen-label', null, 0, 'middle'));
+    }
+
+    // 名字节点：仿垂珠体——名字竖排大字居中，左侧小注竖排（字/行第、生卒、配氏子嗣），hover 变红
+    pageNodes.forEach(function (it) {
+      var n = it.n, x = xOf(it), y = yOf(it);
+      var nh = nameHeight(n);
+      if (it.d === pg.s && pg.s > 0) {
+        out.push(htext(x, y - 16, '承前页', 'su-carry', 'middle', 10));
+      }
+      // 名字：大字、竖排、字距 4，可点进人物页
+      out.push(vtext(x, y + 2, n.name, NAME, 'su-name', 'person.html?id=' + encodeURIComponent(n.id), 4));
+      // 字 / 行第：紧邻名字左侧一列，金褐色
+      var zi = [n.zi, n.rank && n.rank !== '行一' ? n.rank : ''].filter(Boolean).join('');
+      if (zi) out.push(vtext(x - 22, y + 4, zi, 12, 'su-bio1', null, 2));
+      // 生卒年：名字下方横排居中
+      if (n.years) out.push(htext(x, y + nh + 10, n.years, 'su-years', 'middle', 10));
+      // 配氏子嗣：再左一列，金褐色小字
+      var tail = [n.spouse, n.childInfo].filter(Boolean).join('　').slice(0, 12);
+      if (tail) out.push(vtext(x - 44, y + 6, tail, 9.5, 'su-bio3', null, 1.5));
+      // 卷页出处
+      var src = DB.source('he-2024-' + n.id);
+      if (src && src.vol) out.push(htext(x - 22, y + nh + 26, src.vol + src.page, 'su-cite', 'middle', 9));
+    });
+
+    // 页脚
+    out.push('<path d="M34 ' + (sheetH - 48) + ' H' + (sheetW - 34) + '" stroke="#d9cdb6" stroke-width="0.8"/>');
+    out.push(htext(sheetW / 2, sheetH - 30, genFrom + '世至' + genTo + '世　本页 ' + pageNodes.length + ' 人', 'su-pagefoot', 'middle', 11));
+    out.push('</svg>');
+    return '<div class="su-page">' + out.join('') + '</div>';
+  }
+
+  // 计算某页区间 [s,e] 自右向左排布需要占用的槽位数（叶子依次排，父与最右子同槽）
+  function slotCount(nodes, s, e) {
+    var pageNodes = nodes.filter(function (it) { return it.d >= s && it.d <= e; });
+    function kidsOf(it) {
+      return pageNodes.filter(function (x) { return x.parent === it && x.d === it.d + 1; });
+    }
+    var pos = 0;
+    function assign(it) {
+      var kids = kidsOf(it);
+      if (it.d === e || !kids.length) { pos++; }
+      else { kids.forEach(assign); }
+    }
+    nodes.filter(function (it) { return it.d === s; }).forEach(assign);
+    return pos;
+  }
+
+  function render() {
+    var root = findRoot(rootSel.value);
+    var maxDepth = Number(document.getElementById('suDepth').value) || 6;
+    if (!root) { document.getElementById('suChart').innerHTML = '<p class="su-empty">无世系数据</p>'; return; }
+    var rootGen = generationOf(root.id);
+
+    var nodes = [];
+    (function walk(n, parent, d) {
+      var it = { n: n, d: d, parent: parent };
+      nodes.push(it);
+      if (d < maxDepth - 1 && n.children && n.children.length) {
+        n.children.forEach(function (c) { walk(c, it, d + 1); });
+      }
+    }(root, null, 0));
+    var maxD = 0;
+    nodes.forEach(function (it) { if (it.d > maxD) maxD = it.d; });
+
+    // 动态分页：优先三世，某页槽位超过阈值就减为二世，相当于放不下就继续加页；重叠一世承接
+    var pages = [], s = 0;
+    while (s <= maxD) {
+      var chosen = s;
+      if (s === maxD) {
+        chosen = s;
+      } else {
+        for (var span = Math.min(PAGE_SPAN, maxD - s); span >= 2; span--) {
+          var e = s + span - 1;
+          if (slotCount(nodes, s, e) <= MAX_SLOTS) { chosen = e; break; }
+        }
+        if (chosen === s) chosen = s + 1; // 至少要推进一代，宁可略超阈值也不死循环
+      }
+      pages.push({ s: s, e: chosen });
+      if (chosen >= maxD) break;
+      s = chosen;
+    }
+
+    // 统一页宽：按各页实际最大槽位算，左右各留边距（右侧世次牌、左侧小注）避免溢出
+    var maxSlots = 1;
+    pages.forEach(function (pg) {
+      var c = slotCount(nodes, pg.s, pg.e);
+      if (c > maxSlots) maxSlots = c;
+    });
+    var sheetW = maxSlots * SLOT_W + RIGHT_PAD + LEFT_PAD;
+
+    var html = pages.map(function (pg, i) {
+      return renderPage(pg, i + 1, pages.length, nodes, rootGen, sheetW);
+    }).join('<div class="su-page-gap"><span>承接下页</span></div>');
+    document.getElementById('suChart').innerHTML = html;
+    document.getElementById('suFoot').textContent =
+      '起祖：' + (root.name || '') + '（' + (cn[rootGen] || rootGen) + '世）　共 ' + pages.length + ' 页　' +
+      '放不下自动加页、重叠一世承接　全谱 ' + nodes.length + ' 人';
+  }
+
+  rootSel.addEventListener('change', render);
+  document.getElementById('suDepth').addEventListener('change', render);
+  render();
+}());
+</script>
+</body>
+</html>

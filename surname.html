@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>姓氏 · 华夏总谱</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-seal">谱</span>
+      <span class="brand-text"><strong>华夏总谱</strong><span>各姓氏宗谱 · 公开检索与浏览</span></span>
+    </a>
+    <nav class="site-nav">
+      <a href="index.html">首页</a>
+      <a class="active" href="surname.html">姓氏</a>
+      <a href="genealogy.html">谱库</a>
+      <a href="tree.html">世系</a>
+      <a href="search.html">检索</a>
+      <a href="about.html">关于</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="crumb" id="crumb"></div>
+  <div class="demo-note">演示数据：以下谱书、人物与卷次均为虚构。地址栏加 <code>?id=he</code> 可切换姓氏，例如 <a href="surname.html?id=wang">王氏</a>、<a href="surname.html?id=zhang">张氏</a>。</div>
+  <div id="app"></div>
+</main>
+<footer class="site-footer">华夏总谱 · 演示页面 · 所有数据均为虚构，仅用于界面展示</footer>
+
+<script src="data/bundle.js"></script>
+<script src="assets/data.js"></script>
+<script>
+(function () {
+  'use strict';
+  var DB = window.DemoDB;
+  var esc = function (s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  };
+  var app = document.getElementById('app');
+  var crumb = document.getElementById('crumb');
+  var id = new URLSearchParams(location.search).get('id') || 'he';
+  var s = DB.surname(id);
+
+  if (!s) {
+    crumb.innerHTML = '<a href="index.html">首页</a><span class="sep">›</span>姓氏';
+    app.innerHTML = '<div class="card pad"><h1>没有找到这个姓</h1><p class="muted">回 <a href="index.html">首页</a> 选一个姓氏。</p></div>';
+    return;
+  }
+  document.title = s.name + '氏宗谱 · 华夏总谱';
+  crumb.innerHTML = '<a href="index.html">首页</a><span class="sep">›</span>' + esc(s.name) + '氏';
+
+  var books = DB.bySurname(s.id);
+  var personCount = books.reduce(function (n, g) { return n + DB.byGenealogy(g.id).length; }, 0);
+  var volumeCount = books.reduce(function (n, g) { return n + (g.volumes ? g.volumes.length : 0); }, 0);
+  var html = '<div class="page-head"><h1>' + esc(s.name) + '氏宗谱</h1><p>共收录 ' + books.length +
+    ' 部已发布谱书 · ' + volumeCount + ' 卷 · ' + personCount +
+    ' 条人物条目。点开一部谱可看目录、世系与人物条目。</p></div><div class="cols"><section class="card pad">' +
+    '<h2 class="section-title">谱书列表</h2>';
+
+  books.forEach(function (g) {
+    var label = DB.bookLabel(g);
+    html += '<div class="book-item"><div class="book-cover"><span class="bc-name">' + esc(label.name) +
+      '</span><span class="bc-sub">' + esc(label.sub) + '</span></div>' +
+      '<div class="book-main"><h3><a href="genealogy.html?id=' + encodeURIComponent(g.id) + '">' + esc(g.name) + '</a></h3>' +
+      '<p>' + esc(g.era || '') + ' · ' + esc(g.place || '') + '</p>' +
+      '<div class="book-meta"><span>' + esc(g.version || '') + '</span><span>' + g.volumes.length + ' 卷</span>' +
+      '<span>' + DB.byGenealogy(g.id).length + ' 条人物</span>' +
+      (g.id === 'he-2024' ? '<span class="tag tag-red">含世系图</span>' : '') + '</div></div></div>';
+  });
+
+  html += '</section><aside class="card pad"><h2 class="section-title">关于' + esc(s.name) + '氏</h2>' +
+    '<p class="small muted">堂号：' + esc(s.hall) + '。本站按谱书实际来源地归档，同姓之下不同谱互不合并。</p>' +
+    '<hr class="aside-sep">' +
+    '<h2 class="section-title">想找某个人？</h2>' +
+    '<p class="small muted">可以按姓名直接检索，结果里会标明属于哪一部谱、哪一卷。</p>' +
+    '<a class="btn btn-ghost btn-sm" href="search.html?id=' + encodeURIComponent(s.id) + '">检索' + esc(s.name) + '氏</a>' +
+    '</aside></div>';
+  app.innerHTML = html;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "u-he-a",
+    "name": "何家渡认领人",
+    "role": "branch_owner",
+    "claimed_branch": "何家渡股",
+    "status": "active"
+  },
+  {
+    "id": "u-editor",
+    "name": "录入员",
+    "role": "editor",
+    "claimed_branch": null,
+    "status": "active"
+  },
+  {
+    "id": "u-reviewer",
+    "name": "审核员",
+    "role": "reviewer",
+    "claimed_branch": null,
+    "status": "active"
+  },
+  {
+    "id": "u-guest",
+    "name": "访客",
+    "role": "guest",
+    "claimed_branch": null,
+    "status": "active"
+  }
+]

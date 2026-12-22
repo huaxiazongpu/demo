@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>怀宁何氏族谱·何家渡股 · 牒记行传 · 华夏总谱</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style-old.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-seal">谱</span>
+      <span class="brand-text"><strong>华夏总谱</strong><span>各姓氏宗谱 · 公开检索与浏览</span></span>
+    </a>
+    <nav class="site-nav">
+      <a href="index.html">首页</a>
+      <a href="surname.html">姓氏</a>
+      <a href="genealogy.html">谱库</a>
+      <a class="active" href="tree.html">世系</a>
+      <a href="search.html">检索</a>
+      <a href="about.html">关于</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="crumb"><a href="index.html">首页</a><span class="sep">›</span><a href="surname.html?id=he">何氏</a><span class="sep">›</span><a href="genealogy.html?id=he-2024">怀宁何氏族谱·何家渡股</a><span class="sep">›</span>牒记行传</div>
+  <div class="demo-note">演示数据：人物姓名、年代与世系关系均为虚构。本页按老谱牒记式排法，不画线，逐人竖排叙述。</div>
+
+  <div class="style-switch" aria-label="世系版式">
+    <a href="su.html">苏式垂珠图</a>
+    <a href="ou.html">欧式谱表</a>
+    <a class="on" href="daji.html">牒记行传</a>
+  </div>
+
+  <div class="page-head">
+    <h1>怀宁何氏族谱·何家渡股 · 牒记行传</h1>
+    <p>不用横竖线连缀，依世次逐人记述：名、字、行第、生卒、配氏、子嗣，各附原谱卷页。</p>
+  </div>
+
+  <div class="old-toolbar">
+    <label for="djGen">世代</label>
+    <select id="djGen">
+      <option value="all">全部世代</option>
+      <option value="1">一世</option>
+      <option value="2">二世</option>
+      <option value="3">三世</option>
+      <option value="4">四世</option>
+      <option value="5">五世</option>
+      <option value="6">六世</option>
+    </select>
+    <input id="djSearch" type="text" placeholder="在行传中找姓名">
+    <span class="old-toolbar-note">自右向左读 · 点姓名看人物页</span>
+  </div>
+
+  <div class="sheet-scroll">
+    <div class="dj-sheet">
+      <div class="dj-frame">
+        <div class="dj-ban" id="djBan">怀宁何氏族谱　卷三　行传</div>
+        <div class="dj-body" id="djBody"></div>
+        <div class="dj-foot" id="djFoot"></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="small muted" style="margin-top:14px">牒记式世系固定、次序分明、省纸，但上下代查检不如图谱方便；老谱常以图谱置前、行传置后，两相互见。</p>
+</main>
+<footer class="site-footer">华夏总谱 · 演示页面 · 所有数据均为虚构，仅用于界面展示</footer>
+
+<script src="data/bundle.js"></script>
+<script src="assets/data.js"></script>
+<script>
+(function () {
+  'use strict';
+  var DB = window.DemoDB;
+  var esc = function (s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  };
+  var cn = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+
+  var flat = [];
+  (function walk(list) {
+    list.forEach(function (n) {
+      flat.push(n);
+      if (n.children && n.children.length) walk(n.children);
+    });
+  }(DB.lineage()));
+
+  function entry(n) {
+    var src = DB.source('he-2024-' + n.id);
+    var text = [];
+    if (n.zi) text.push(esc(n.zi));
+    if (n.rank) text.push(esc(n.rank));
+    if (n.years) text.push('<span class="dj-years">' + esc(n.years) + '</span>');
+    if (n.spouse) text.push(esc(n.spouse));
+    if (n.childInfo) text.push(esc(n.childInfo));
+    var cite = src ? '见' + esc(src.vol) + '页' + esc(src.page) : '';
+    return '<p class="dj-entry"><span class="dj-gen">' + (cn[n.gen] || n.gen) + '世</span>' +
+      '<a class="dj-name" href="person.html?id=' + encodeURIComponent(n.id) + '">' + esc(n.name) + '</a>' +
+      (text.length ? '，' + text.join('，') : '') + '。' + (cite ? '<span class="dj-cite">' + cite + '</span>。' : '') + '</p>';
+  }
+
+  function render() {
+    var gen = document.getElementById('djGen').value;
+    var kw = (document.getElementById('djSearch').value || '').trim();
+    var list = flat.filter(function (n) {
+      if (gen !== 'all' && n.gen !== Number(gen)) return false;
+      if (kw && n.name.indexOf(kw) === -1 && String(n.zi || '').indexOf(kw) === -1) return false;
+      return true;
+    });
+    document.getElementById('djBody').innerHTML = list.length
+      ? list.map(entry).join('')
+      : '<p class="dj-entry dj-empty">未查到相符的人物。</p>';
+    document.getElementById('djFoot').textContent = '本页共 ' + list.length + ' 人' +
+      (gen === 'all' ? '，六世' : '，' + (cn[Number(gen)] || gen) + '世');
+  }
+
+  document.getElementById('djGen').addEventListener('change', render);
+  document.getElementById('djSearch').addEventListener('input', render);
+  render();
+}());
+</script>
+</body>
+</html>
